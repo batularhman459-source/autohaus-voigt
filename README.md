@@ -34,13 +34,13 @@ index.html            Startseite (Intro-Animation, Video-Hero, Highlights, Konta
 fahrzeuge.html        Fahrzeugbestand mit Filter
 assets/css/style.css  Alle Styles (Farben als CSS-Variablen in :root)
 assets/js/main.js     Intro, Scroll-Animationen, Menü, Filter
+assets/js/scrolly.js  Scroll-Story im Hero (Karte wächst, Einzelbilder beim Scrollen)
+assets/frames/        Einzelbilder (WebP) für die Scroll-Story
 assets/img/           Logo (Vektor-Pferd + Original)
-assets/video/         hero.mp4 hier ablegen (Loop, stumm, ca. 10–15 s)
 ```
 
 ## Noch offen
 
-- Hero-Video unter `assets/video/hero.mp4` ablegen
 - Platzhalter in eckigen Klammern ersetzen: `[TELEFON]`, `[STRASSE NR.]`, `[ZEITEN]`, `[PREIS]` …
 - Echte Fotos statt der grauen Bildflächen
 - Fahrzeugbestand an mobile.de anbinden

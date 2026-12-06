@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261127g">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261206b">
 </head>
 <body class="is-intro">
 
@@ -248,23 +248,23 @@
   </nav>
 
   <main>
-    <!-- ============ HERO (Video) ============ -->
-    <section class="hero" id="top" aria-label="Willkommen">
-      <div class="hero-frame">
-        <div class="hero-media" aria-hidden="true">
-          <!-- Hero-Video: ein Video, bildschirmfüllend (PC und Handy) -->
-          <video class="hero-bg" autoplay muted loop playsinline preload="auto" poster="assets/img/hero-poster.jpg?v=20261127g">
-            <source src="assets/video/hero.mp4?v=20261127g" type="video/mp4">
-          </video>
+    <!-- ============ HERO: Scroll-Story (Karte wächst, dann Bild-für-Bild durchs Auto) ============ -->
+    <section class="scrolly" id="top" aria-label="Willkommen">
+      <div class="sc-sticky">
+        <h1 class="sc-word sc-top"><span>Autohaus</span></h1>
+        <p class="sc-word sc-bottom" aria-hidden="true"><span>Voigt</span></p>
+        <div class="sc-card" aria-hidden="true">
+          <div class="sc-media">
+            <img class="sc-fallback" src="assets/frames/f001.webp?v=20261206b" alt="">
+            <canvas class="sc-canvas"></canvas>
+          </div>
         </div>
-        <div class="hero-noise" aria-hidden="true"></div>
-        <div class="hero-shade" aria-hidden="true"></div>
-
-
-        <div class="hero-content">
-          <h1 class="hero-line"><span class="w">Fahrzeuge</span> <span class="w">mit</span> <span class="w">Charakter.</span></h1>
+        <div class="sc-captions" aria-hidden="true">
+          <p data-from="0.44" data-to="0.58">Jedes Detail geprüft.</p>
+          <p data-from="0.75" data-to="0.87">Bis ins Cockpit.</p>
+          <p data-from="0.9" data-to="1.01">Bereit für Sie.</p>
         </div>
-        <a href="#main-start" class="hero-scroll" aria-label="Nach unten scrollen"><span></span></a>
+        <div class="sc-cue" aria-hidden="true"><span></span></div>
       </div>
     </section>
 
@@ -430,6 +430,7 @@
     <a href="#besuch" class="primary">Probefahrt</a>
   </nav>
 
-  <script src="assets/js/main.js?v=20261127g"></script>
+  <script src="assets/js/main.js?v=20261206b"></script>
+  <script src="assets/js/scrolly.js?v=20261206b" data-frames="87" data-path="assets/frames/f" data-version="20261206b"></script>
 </body>
 </html>
