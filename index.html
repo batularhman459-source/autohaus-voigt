@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261206b">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261207b">
 </head>
 <body class="is-intro">
 
@@ -248,22 +248,21 @@
   </nav>
 
   <main>
-    <!-- ============ HERO: Scroll-Story (Karte wächst, dann Bild-für-Bild durchs Auto) ============ -->
+    <!-- ============ HERO: Karte knallt rein, wächst beim Scrollen auf Vollbild ============ -->
     <section class="scrolly" id="top" aria-label="Willkommen">
       <div class="sc-sticky">
         <h1 class="sc-word sc-top"><span>Autohaus</span></h1>
         <p class="sc-word sc-bottom" aria-hidden="true"><span>Voigt</span></p>
         <div class="sc-card" aria-hidden="true">
           <div class="sc-media">
-            <img class="sc-fallback" src="assets/frames/f001.webp?v=20261206b" alt="">
-            <canvas class="sc-canvas"></canvas>
+            <video class="sc-video" autoplay muted loop playsinline preload="auto" poster="assets/img/hero-poster.jpg?v=20261207b">
+              <source src="assets/video/hero.mp4?v=20261207b" type="video/mp4">
+            </video>
           </div>
         </div>
-        <div class="sc-captions" aria-hidden="true">
-          <p data-from="0.44" data-to="0.58">Jedes Detail geprüft.</p>
-          <p data-from="0.75" data-to="0.87">Bis ins Cockpit.</p>
-          <p data-from="0.9" data-to="1.01">Bereit für Sie.</p>
-        </div>
+        <!-- Aufprall-Effekte: Blitz und Druckwelle -->
+        <div class="sc-flash" aria-hidden="true"></div>
+        <div class="sc-ring" aria-hidden="true"></div>
         <div class="sc-cue" aria-hidden="true"><span></span></div>
       </div>
     </section>
@@ -430,7 +429,7 @@
     <a href="#besuch" class="primary">Probefahrt</a>
   </nav>
 
-  <script src="assets/js/main.js?v=20261206b"></script>
-  <script src="assets/js/scrolly.js?v=20261206b" data-frames="87" data-path="assets/frames/f" data-version="20261206b"></script>
+  <script src="assets/js/main.js?v=20261207b"></script>
+  <script src="assets/js/scrolly.js?v=20261207b"></script>
 </body>
 </html>

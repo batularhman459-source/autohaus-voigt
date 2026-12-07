@@ -30,12 +30,12 @@ npx serve -l 8000
 ## Struktur
 
 ```
-index.html            Startseite (Intro-Animation, Video-Hero, Highlights, Kontakt)
+index.html            Startseite (Logo-Intro, Hero mit Aufprall-Effekt, Highlights, Kontakt)
 fahrzeuge.html        Fahrzeugbestand mit Filter
 assets/css/style.css  Alle Styles (Farben als CSS-Variablen in :root)
 assets/js/main.js     Intro, Scroll-Animationen, Menü, Filter
-assets/js/scrolly.js  Scroll-Story im Hero (Karte wächst, Einzelbilder beim Scrollen)
-assets/frames/        Einzelbilder (WebP) für die Scroll-Story
+assets/js/scrolly.js  Hero: Karte wächst beim Scrollen auf Vollbild
+assets/video/hero.mp4 Hero-Video (läuft in der Karte, Aufprall-Effekt per CSS)
 assets/img/           Logo (Vektor-Pferd + Original)
 ```
 
