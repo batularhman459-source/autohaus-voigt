@@ -34,7 +34,8 @@ index.html            Startseite (Intro-Animation, Video-Hero, Highlights, Konta
 fahrzeuge.html        Fahrzeugbestand mit Filter
 assets/css/style.css  Alle Styles (Farben als CSS-Variablen in :root)
 assets/js/main.js     Intro, Scroll-Animationen, Menü, Filter, Website-Suche
-assets/js/showcase.js Fahrzeug-Showcase und Detailansicht (Fahrzeugdaten stehen oben in der Datei)
+assets/js/showcase.js Fahrzeug-Wand (Drehen beim Hover, Reihen ziehen) und Detailansicht;
+                      Fahrzeugdaten stehen oben in der Datei, `side` = eigenes Bild der gedrehten Ansicht
 assets/img/cars/      Beispielbilder der Fahrzeuge (KI-generiert)
 assets/img/           Logo (Vektor-Pferd + Original)
 assets/video/         hero-desktop.mp4 (BMW, quer), hero-mobile.mp4 (M4/M3, hochkant)

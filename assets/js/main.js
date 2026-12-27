@@ -123,6 +123,12 @@
       words.forEach((w, i) => w.classList.toggle('on', i < on));
     }
     if (nav) nav.classList.toggle('solid', window.scrollY > 40 || (menu && menu.classList.contains('open')));
+    // Video pausieren, sobald die Fahrzeug-Wand es verdeckt
+    if (heroVideo) {
+      const covered = window.scrollY > vh;
+      if (covered && !heroVideo.paused) heroVideo.pause();
+      else if (!covered && heroVideo.paused) { const p = heroVideo.play(); if (p && p.catch) p.catch(() => {}); }
+    }
     if (quickbar) quickbar.classList.toggle('show', window.scrollY > vh * 0.6);
     ticking = false;
   }

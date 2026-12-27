@@ -1,4 +1,10 @@
-/* Autohaus Voigt – Interaktive Fahrzeug-Showcase-Sektion */
+/* Autohaus Voigt – Fahrzeug-Wand und Detailansicht
+   Hover:  Auto dreht sich zur anderen Seite, Schild mit Name und Preis
+   Ziehen: jede Reihe läuft für sich endlos seitlich
+   Klick:  Auto fliegt aus der Wand und wird groß, Info-Spalte fährt herein
+
+   Eigenes Bild für die gedrehte Ansicht: beim Fahrzeug `side: 'assets/img/cars/….webp'`
+   eintragen (gleiches Format, 1120 × 600, freigestellt). Ohne `side` wird das Bild gespiegelt. */
 (function () {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -113,608 +119,312 @@
     }
   ];
 
-  const getVehicleById = (id) => VEHICLES.find((v) => v.id === id) || VEHICLES[0];
-
-  /* ----------------------------------------------------------------
-     1. INTERAKTIVES PAN & HOVER FAHRZEUG-GRID (nur wenn vorhanden)
-     ---------------------------------------------------------------- */
-  const stage = document.getElementById('showcase-stage');
-  const canvas = document.getElementById('showcase-canvas');
-
-  if (stage && canvas) {
-    /* 8 Spalten × 4 Reihen = 32 freigestellte Studiofahrzeuge, versetzt angeordnet */
-    const COLS = 8;
-    const ROWS = 4;
-    const PATTERN = [
-      [0, 1, 2, 3, 4, 5, 0, 1],
-      [3, 4, 5, 0, 1, 2, 3, 4],
-      [2, 5, 1, 4, 0, 3, 2, 5],
-      [4, 0, 3, 2, 5, 1, 4, 0]
-    ];
-
-    const frag = document.createDocumentFragment();
-    for (let r = 0; r < ROWS; r++) {
-      const rowEl = document.createElement('div');
-      rowEl.className = 'showcase-row' + (r % 2 === 1 ? ' is-offset' : '');
-      for (let c = 0; c < COLS; c++) {
-        const v = VEHICLES[PATTERN[r][c]];
-        const tile = document.createElement('button');
-        tile.type = 'button';
-        tile.className = 'showcase-tile';
-        tile.dataset.vehicleId = v.id;
-        tile.setAttribute('aria-label', v.name + ' ' + v.variant + ' im Detail ansehen');
-
-        const inner = document.createElement('span');
-        inner.className = 'showcase-tile-inner';
-
-        const img = document.createElement('img');
-        img.src = v.image;
-        img.alt = v.alt;
-        img.draggable = false;
-        img.loading = r === 0 ? 'eager' : 'lazy';
-        img.decoding = 'async';
-        img.referrerPolicy = 'no-referrer';
-        img.addEventListener('error', () => {
-          tile.classList.add('img-fallback');
-        });
-
-        inner.appendChild(img);
-        tile.appendChild(inner);
-        rowEl.appendChild(tile);
-      }
-      frag.appendChild(rowEl);
-    }
-    canvas.appendChild(frag);
-
-    /* Sanfte Hover-Drehung pro Fahrzeug */
-    const tileStates = new WeakMap();
-    let activeTile = null;
-    let tiltRaf = null;
-
-    function getState(tile) {
-      let s = tileStates.get(tile);
-      if (!s) {
-        s = { tx: 0, ty: 0, x: 0, y: 0, hovered: false };
-        tileStates.set(tile, s);
-      }
-      return s;
-    }
-
-    const activeTiles = new Set();
-    function tickTilt() {
-      let keepRunning = false;
-      activeTiles.forEach((tile) => {
-        const s = getState(tile);
-        s.x += (s.tx - s.x) * 0.14;
-        s.y += (s.ty - s.y) * 0.14;
-        const inner = tile.firstElementChild;
-        if (inner) {
-          const rotY = s.x * (reduced ? 0 : 18);
-          const rotX = -s.y * (reduced ? 0 : 6);
-          const shiftX = s.x * (reduced ? 0 : 8);
-          const scale = s.hovered ? (reduced ? 1.02 : 1.09) : 1;
-          inner.style.transform =
-            'perspective(880px) rotateY(' + rotY.toFixed(2) + 'deg) rotateX(' + rotX.toFixed(2) +
-            'deg) translate3d(' + shiftX.toFixed(2) + 'px, ' + (s.hovered ? -4 : 0) + 'px, 0) scale(' + scale + ')';
-        }
-        if (
-          Math.abs(s.tx - s.x) > 0.004 ||
-          Math.abs(s.ty - s.y) > 0.004 ||
-          s.hovered
-        ) {
-          keepRunning = true;
-        } else {
-          if (inner) inner.style.transform = '';
-          tile.classList.remove('is-hovered');
-          activeTiles.delete(tile);
-        }
-      });
-      if (keepRunning) {
-        tiltRaf = requestAnimationFrame(tickTilt);
-      } else {
-        tiltRaf = null;
-      }
-    }
-
-    function ensureTiltLoop() {
-      if (!tiltRaf) tiltRaf = requestAnimationFrame(tickTilt);
-    }
-
-    canvas.addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse' || dragging) return;
-      const tile = e.target.closest('.showcase-tile');
-      if (tile !== activeTile) {
-        if (activeTile) {
-          const prev = getState(activeTile);
-          prev.hovered = false;
-          prev.tx = 0;
-          prev.ty = 0;
-        }
-        activeTile = tile;
-        if (tile) {
-          tile.classList.add('is-hovered');
-          getState(tile).hovered = true;
-          activeTiles.add(tile);
-        }
-      }
-      if (tile) {
-        const rect = tile.getBoundingClientRect();
-        const nx = Math.max(-1, Math.min(1, ((e.clientX - rect.left) / rect.width) * 2 - 1));
-        const ny = Math.max(-1, Math.min(1, ((e.clientY - rect.top) / rect.height) * 2 - 1));
-        const s = getState(tile);
-        s.tx = nx;
-        s.ty = ny;
-        ensureTiltLoop();
-      }
-    });
-
-    canvas.addEventListener('pointerleave', () => {
-      if (activeTile) {
-        const prev = getState(activeTile);
-        prev.hovered = false;
-        prev.tx = 0;
-        prev.ty = 0;
-        activeTile = null;
-        ensureTiltLoop();
-      }
-    });
-
-    /* Freies 2D Drag & Pan mit natürlichem Momentum / Trägheit */
-    let x = 0;
-    let y = 0;
-    let vx = 0;
-    let vy = 0;
-    let minX = 0;
-    let maxX = 0;
-    let minY = 0;
-    let maxY = 0;
-    let dragging = false;
-    let movedDist = 0;
-    let startPointerX = 0;
-    let startPointerY = 0;
-    let lastPointerX = 0;
-    let lastPointerY = 0;
-    let lastMoveTime = 0;
-    let downTile = null;
-    let panRaf = null;
-    let suppressClickUntil = 0;
-
-    function applyTransform() {
-      canvas.style.transform = 'translate3d(' + x.toFixed(2) + 'px, ' + y.toFixed(2) + 'px, 0)';
-    }
-
-    function computeBounds(recenter) {
-      const sw = stage.clientWidth;
-      const sh = stage.clientHeight;
-      const cw = canvas.scrollWidth;
-      const ch = canvas.scrollHeight;
-      if (cw > sw) {
-        minX = sw - cw;
-        maxX = 0;
-      } else {
-        minX = maxX = (sw - cw) / 2;
-      }
-      if (ch > sh) {
-        minY = sh - ch;
-        maxY = 0;
-      } else {
-        minY = maxY = (sh - ch) / 2;
-      }
-      if (recenter) {
-        x = (minX + maxX) / 2;
-        y = (minY + maxY) / 2;
-      } else {
-        x = Math.max(minX, Math.min(maxX, x));
-        y = Math.max(minY, Math.min(maxY, y));
-      }
-      applyTransform();
-    }
-
-    function stopMomentum() {
-      if (panRaf) {
-        cancelAnimationFrame(panRaf);
-        panRaf = null;
-      }
-    }
-
-    function startMomentum() {
-      stopMomentum();
-      if (reduced) {
-        x = Math.max(minX, Math.min(maxX, x));
-        y = Math.max(minY, Math.min(maxY, y));
-        applyTransform();
-        return;
-      }
-      function step() {
-        x += vx;
-        y += vy;
-        vx *= 0.92;
-        vy *= 0.92;
-
-        /* Sanftes Abfedern an den Rändern */
-        if (x < minX) { x += (minX - x) * 0.22; vx *= 0.55; }
-        else if (x > maxX) { x += (maxX - x) * 0.22; vx *= 0.55; }
-        if (y < minY) { y += (minY - y) * 0.22; vy *= 0.55; }
-        else if (y > maxY) { y += (maxY - y) * 0.22; vy *= 0.55; }
-
-        applyTransform();
-
-        const settledX = Math.abs(vx) < 0.08 && x >= minX - 0.5 && x <= maxX + 0.5;
-        const settledY = Math.abs(vy) < 0.08 && y >= minY - 0.5 && y <= maxY + 0.5;
-        if (settledX && settledY) {
-          x = Math.max(minX, Math.min(maxX, x));
-          y = Math.max(minY, Math.min(maxY, y));
-          applyTransform();
-          panRaf = null;
-        } else {
-          panRaf = requestAnimationFrame(step);
-        }
-      }
-      panRaf = requestAnimationFrame(step);
-    }
-
-    function rubberBand(val, min, max) {
-      if (val < min) return min - (min - val) * 0.26;
-      if (val > max) return max + (val - max) * 0.26;
-      return val;
-    }
-
-    stage.addEventListener('pointerdown', (e) => {
-      if (e.button !== 0 && e.pointerType === 'mouse') return;
-      stopMomentum();
-      dragging = true;
-      movedDist = 0;
-      vx = 0;
-      vy = 0;
-      startPointerX = lastPointerX = e.clientX;
-      startPointerY = lastPointerY = e.clientY;
-      lastMoveTime = performance.now();
-      downTile = e.target.closest('.showcase-tile');
-      stage.classList.add('is-dragging');
-      if (activeTile) {
-        const s = getState(activeTile);
-        s.hovered = false;
-        s.tx = 0;
-        s.ty = 0;
-        activeTile = null;
-        ensureTiltLoop();
-      }
-      if (stage.setPointerCapture) {
-        try { stage.setPointerCapture(e.pointerId); } catch (_) {}
-      }
-    });
-
-    stage.addEventListener('pointermove', (e) => {
-      if (!dragging) return;
-      const dx = e.clientX - lastPointerX;
-      const dy = e.clientY - lastPointerY;
-      const now = performance.now();
-      const dt = Math.max(8, now - lastMoveTime);
-
-      movedDist = Math.hypot(e.clientX - startPointerX, e.clientY - startPointerY);
-      x = rubberBand(x + dx, minX, maxX);
-      y = rubberBand(y + dy, minY, maxY);
-      applyTransform();
-
-      /* Geschmeidiger Geschwindigkeitsdurchschnitt für natürlichen Nachlauf */
-      const instVx = (dx / dt) * 16;
-      const instVy = (dy / dt) * 16;
-      vx = vx * 0.45 + instVx * 0.55;
-      vy = vy * 0.45 + instVy * 0.55;
-
-      lastPointerX = e.clientX;
-      lastPointerY = e.clientY;
-      lastMoveTime = now;
-    });
-
-    function endDrag(e) {
-      if (!dragging) return;
-      dragging = false;
-      stage.classList.remove('is-dragging');
-      if (stage.releasePointerCapture && e && e.pointerId !== undefined) {
-        try { stage.releasePointerCapture(e.pointerId); } catch (_) {}
-      }
-      if (movedDist < 7) {
-        if (downTile && downTile.dataset.vehicleId) {
-          suppressClickUntil = performance.now() + 260;
-          openDetail(downTile.dataset.vehicleId);
-        }
-        x = Math.max(minX, Math.min(maxX, x));
-        y = Math.max(minY, Math.min(maxY, y));
-        applyTransform();
-      } else {
-        suppressClickUntil = performance.now() + 260;
-        if (performance.now() - lastMoveTime > 90) {
-          vx = 0;
-          vy = 0;
-        }
-        vx = Math.max(-34, Math.min(34, vx));
-        vy = Math.max(-34, Math.min(34, vy));
-        startMomentum();
-      }
-      downTile = null;
-    }
-
-    stage.addEventListener('pointerup', endDrag);
-    /* Browser übernimmt die Geste (Seite scrollt): nicht als Klick werten */
-    stage.addEventListener('pointercancel', (e) => { downTile = null; endDrag(e); });
-
-    /* Tastatur- & Direktklick-Unterstützung */
-    canvas.addEventListener('click', (e) => {
-      if (performance.now() < suppressClickUntil) {
-        e.preventDefault();
-        return;
-      }
-      const tile = e.target.closest('.showcase-tile');
-      if (tile && tile.dataset.vehicleId) {
-        openDetail(tile.dataset.vehicleId);
-      }
-    });
-
-    computeBounds(true);
-    let resizeTimer;
-    window.addEventListener('resize', () => {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(() => computeBounds(false), 120);
-    });
-    window.addEventListener('load', () => computeBounds(true), { once: true });
-  }
-
-  /* ----------------------------------------------------------------
-     2. EDITORIAL DETAIL-OVERLAY (Split-View + Galerie-Umschalter)
-     ---------------------------------------------------------------- */
-  const overlay = document.getElementById('showcase-detail');
-  if (!overlay) return;
-
-  const els = {
-    counter: overlay.querySelector('[data-detail-counter]'),
-    category: overlay.querySelector('[data-detail-category]'),
-    title: overlay.querySelector('[data-detail-title]'),
-    subtitle: overlay.querySelector('[data-detail-subtitle]'),
-    note: overlay.querySelector('[data-detail-note]'),
-    model: overlay.querySelector('[data-spec="model"]'),
-    year: overlay.querySelector('[data-spec="year"]'),
-    power: overlay.querySelector('[data-spec="power"]'),
-    drivetrain: overlay.querySelector('[data-spec="drivetrain"]'),
-    mileage: overlay.querySelector('[data-spec="mileage"]'),
-    color: overlay.querySelector('[data-spec="color"]'),
-    price: overlay.querySelector('[data-spec="price"]'),
-    availability: overlay.querySelector('[data-spec="availability"]'),
-    img: overlay.querySelector('[data-detail-img]'),
-    imgWrap: overlay.querySelector('[data-detail-stage]'),
-    viewBtns: overlay.querySelectorAll('[data-view-angle]'),
-    thumbs: overlay.querySelector('[data-detail-thumbs]'),
-    prevBtn: overlay.querySelector('[data-detail-prev]'),
-    nextBtn: overlay.querySelector('[data-detail-next]'),
-    cta: overlay.querySelector('[data-detail-cta]'),
-    closeBtns: overlay.querySelectorAll('[data-detail-close]')
+  const el = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
   };
 
-  let currentIdx = 0;
-  let currentAngle = 'three-quarter';
-  let stageRotX = 0;
-  let stageRotY = 0;
-  let stageDrag = false;
-  let stageLastX = 0;
-  let stageLastY = 0;
-
-  /* Bottom-Leiste mit allen weiteren Fahrzeugen aufbauen */
-  if (els.thumbs) {
-    const tFrag = document.createDocumentFragment();
-    VEHICLES.forEach((v, idx) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'sd-thumb';
-      btn.dataset.vehicleIndex = String(idx);
-      btn.setAttribute('aria-label', v.name + ' anzeigen');
-
-      const pic = document.createElement('img');
-      pic.src = v.image;
-      pic.alt = v.name;
-      pic.draggable = false;
-      pic.referrerPolicy = 'no-referrer';
-
-      const lbl = document.createElement('span');
-      lbl.textContent = v.name;
-
-      btn.appendChild(pic);
-      btn.appendChild(lbl);
-      btn.addEventListener('click', () => selectVehicle(idx));
-      tFrag.appendChild(btn);
-    });
-    els.thumbs.appendChild(tFrag);
+  /* Zwei Bilder übereinander: normal und gedreht */
+  function carImage(src, cls, alt) {
+    const img = el('img', cls);
+    img.src = src; img.alt = alt || ''; img.width = 1120; img.height = 600;
+    img.draggable = false; img.decoding = 'async';
+    return img;
+  }
+  const sideImage = (v) => carImage(v.side || v.image, 'car-side' + (v.side ? '' : ' is-mirror'));
+  function carFigure(v) {
+    const fig = el('span', 'car-fig');
+    fig.append(carImage(v.image, 'car-front'), sideImage(v));
+    return fig;
   }
 
-  function applyStageTransform() {
-    if (!els.img) return;
-    let base = '';
-    let origin = '50% 55%';
-    switch (currentAngle) {
-      case 'front':
-        base = 'perspective(1100px) scale(1.06) rotateY(' + (stageRotY - 6).toFixed(2) + 'deg) rotateX(' + (-stageRotX).toFixed(2) + 'deg)';
-        origin = '44% 56%';
-        break;
-      case 'side':
-        base = 'perspective(1100px) scale(1.08) translateX(-4%) rotateY(' + (stageRotY + 14).toFixed(2) + 'deg) rotateX(' + (-stageRotX * 0.5).toFixed(2) + 'deg)';
-        origin = '62% 58%';
-        break;
-      case 'detail':
-        base = 'perspective(1100px) scale(1.48) translate3d(8%, -4%, 0) rotateY(' + (stageRotY * 0.4).toFixed(2) + 'deg) rotateX(' + (-stageRotX * 0.3).toFixed(2) + 'deg)';
-        origin = '38% 62%';
-        break;
-      default:
-        base = 'perspective(1100px) scale(1.02) rotateY(' + stageRotY.toFixed(2) + 'deg) rotateX(' + (-stageRotX).toFixed(2) + 'deg)';
-        origin = '50% 54%';
-    }
-    els.img.style.transformOrigin = origin;
-    els.img.style.transform = base;
-  }
+  /* ---------------------------------------------------------------- 1. WAND */
+  const rowsEl = document.getElementById('wall-rows');
+  if (rowsEl) {
+    const wall = rowsEl.closest('.wall');
+    const tag = document.getElementById('wall-tag');
+    /* Reihenfolge je Reihe, damit nie zweimal dasselbe Auto übereinander steht */
+    const ORDER = [[0, 1, 2, 3, 4, 5], [3, 5, 0, 4, 1, 2], [2, 4, 1, 5, 0, 3], [5, 0, 3, 1, 2, 4], [1, 3, 5, 2, 4, 0]];
+    const mod = (a, n) => ((a % n) + n) % n;
+    const mouse = { x: -1, y: -1 };
+    let hovered = null, press = null;
 
-  function setAngle(angle) {
-    currentAngle = angle;
-    stageRotX = 0;
-    stageRotY = 0;
-    els.viewBtns.forEach((b) => {
-      b.setAttribute('aria-pressed', String(b.dataset.viewAngle === angle));
-    });
-    applyStageTransform();
-  }
-
-  function selectVehicle(idx, instant) {
-    currentIdx = (idx + VEHICLES.length) % VEHICLES.length;
-    const v = VEHICLES[currentIdx];
-
-    if (els.img) {
-      if (instant) {
-        els.img.classList.remove('is-switching');
-        els.img.src = v.image;
-        els.img.alt = v.alt;
-        setAngle(currentAngle);
-      } else {
-        els.img.classList.add('is-switching');
-        clearTimeout(els.img._swTimer);
-        els.img._swTimer = setTimeout(() => {
-          els.img.src = v.image;
-          els.img.alt = v.alt;
-          els.img.classList.remove('is-switching');
-          setAngle(currentAngle);
-        }, 110);
+    const rows = ORDER.map((order) => {
+      const node = el('div', 'wall-row'), track = el('div', 'wall-track');
+      const row = { node, track, count: order.length, off: 0, target: 0, v: 0, pitch: 1, raf: 0, time: 0 };
+      for (let copy = 0; copy < 2; copy++) {
+        order.forEach((idx, i) => {
+          const v = VEHICLES[idx], btn = el('button', 'wall-car');
+          btn.type = 'button';
+          btn.dataset.id = v.id; btn.dataset.pos = i;
+          if (copy) { btn.tabIndex = -1; btn.setAttribute('aria-hidden', 'true'); }
+          else btn.setAttribute('aria-label', v.name + ' ' + v.variant + ' ansehen');
+          btn.append(carFigure(v), el('span', 'wall-name', v.name));
+          track.append(btn);
+        });
       }
-    }
-
-    if (els.counter) els.counter.textContent = String(currentIdx + 1).padStart(2, '0') + ' / ' + String(VEHICLES.length).padStart(2, '0');
-    if (els.category) els.category.textContent = (v.category + ' · ' + v.year).toUpperCase();
-    if (els.title) els.title.textContent = v.name;
-    if (els.subtitle) els.subtitle.textContent = v.variant + ' · ' + v.mileage + ' · ' + v.transmission;
-    if (els.note) els.note.textContent = v.note;
-    if (els.model) els.model.textContent = v.name + ' ' + v.variant;
-    if (els.year) els.year.textContent = v.year;
-    if (els.power) els.power.textContent = v.power;
-    if (els.drivetrain) els.drivetrain.textContent = v.drivetrain;
-    if (els.mileage) els.mileage.textContent = v.mileage;
-    if (els.color) els.color.textContent = v.color;
-    if (els.price) els.price.textContent = v.price;
-    if (els.availability) els.availability.textContent = v.availability;
-
-    if (els.thumbs) {
-      els.thumbs.querySelectorAll('.sd-thumb').forEach((t, i) => {
-        const active = i === currentIdx;
-        t.classList.toggle('is-active', active);
-        t.setAttribute('aria-current', active ? 'true' : 'false');
-        if (active) t.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
-      });
-    }
-  }
-
-  function openDetail(id) {
-    const idx = VEHICLES.findIndex((v) => v.id === id);
-    currentIdx = idx >= 0 ? idx : 0;
-    currentAngle = 'three-quarter';
-    selectVehicle(currentIdx, true);
-    setAngle('three-quarter');
-
-    overlay.hidden = false;
-    document.body.style.overflow = 'hidden';
-    requestAnimationFrame(() => {
-      overlay.classList.add('open');
-      const closeBtn = overlay.querySelector('.sd-close');
-      if (closeBtn) closeBtn.focus();
+      node.append(track); rowsEl.append(node);
+      return row;
     });
-  }
+    const rowOf = (node) => rows.find((r) => r.node === node.closest('.wall-row'));
 
-  function closeDetail() {
-    if (overlay.hidden) return;
-    overlay.classList.remove('open');
-    document.body.style.overflow = '';
-    setTimeout(() => {
-      if (!overlay.classList.contains('open')) overlay.hidden = true;
-    }, 280);
-  }
+    const draw = (r) => { r.track.style.transform = 'translate3d(' + (-mod(r.off, r.count * r.pitch)).toFixed(2) + 'px,0,0)'; };
+    function measure() {
+      rows.forEach((r) => {
+        const pitch = r.track.firstElementChild.getBoundingClientRect().width || 1;
+        r.off = r.target = Math.round(r.target / r.pitch) * pitch;
+        r.pitch = pitch; r.v = 0; draw(r);
+      });
+      setHover(null);
+    }
 
-  /* Interaktives Drehen / Kippen direkt auf der Großformat-Bühne */
-  if (els.imgWrap) {
-    els.imgWrap.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('button')) return;
-      stageDrag = true;
-      stageLastX = e.clientX;
-      stageLastY = e.clientY;
-      els.imgWrap.classList.add('is-orbiting');
+    function setHover(btn) {
+      if (hovered === btn) return;
+      if (hovered) hovered.classList.remove('is-turned');
+      hovered = btn;
+      if (tag) tag.hidden = !btn;
+      if (!btn) return;
+      btn.classList.add('is-turned');
+      const v = VEHICLES.find((x) => x.id === btn.dataset.id);
+      tag.children[0].textContent = v.name; tag.children[1].textContent = v.price;
+      const c = btn.getBoundingClientRect(), w = wall.getBoundingClientRect();
+      const x = c.left - w.left + c.width * 0.5;
+      tag.style.left = Math.min(x, w.width - tag.offsetWidth - 12) + 'px';
+      tag.style.top = (c.top - w.top + c.height * 0.82) + 'px';
+    }
+    /* Nach Bewegung prüfen, welches Auto jetzt unter der Maus liegt */
+    function rehover() {
+      if (mouse.x < 0 || press) return;
+      const under = document.elementFromPoint(mouse.x, mouse.y);
+      setHover(under ? under.closest('.wall-car') : null);
+    }
+
+    /* Reihe federt auf die nächste ganze Position */
+    function settle(r, target) {
+      r.target = target;
+      if (reduced) { r.off = target; r.v = 0; draw(r); return; }
+      cancelAnimationFrame(r.raf); r.time = performance.now();
+      const step = (now) => {
+        const dt = Math.min(0.032, (now - r.time) / 1000); r.time = now;
+        r.v += ((r.target - r.off) * 90 - r.v * 18) * dt;
+        r.off += r.v * dt;
+        if (Math.abs(r.target - r.off) < 0.4 && Math.abs(r.v) < 6) { r.off = r.target; r.v = 0; draw(r); rehover(); return; }
+        draw(r); r.raf = requestAnimationFrame(step);
+      };
+      r.raf = requestAnimationFrame(step);
+    }
+    const snap = (r, x) => settle(r, Math.round(x / r.pitch) * r.pitch);
+
+    rowsEl.addEventListener('pointerdown', (e) => {
+      const btn = e.target.closest('.wall-car');
+      if (!btn || e.button !== 0 || !e.isPrimary) return;
+      const r = rowOf(btn);
+      cancelAnimationFrame(r.raf);
+      press = { r, btn, id: e.pointerId, x: e.clientX, last: e.clientX, time: e.timeStamp, moved: false, v: 0 };
     });
     window.addEventListener('pointermove', (e) => {
-      if (!stageDrag || overlay.hidden) return;
-      const dx = e.clientX - stageLastX;
-      const dy = e.clientY - stageLastY;
-      stageLastX = e.clientX;
-      stageLastY = e.clientY;
-      stageRotY = Math.max(-22, Math.min(22, stageRotY + dx * 0.16));
-      stageRotX = Math.max(-8, Math.min(8, stageRotX + dy * 0.08));
-      applyStageTransform();
-    });
-    window.addEventListener('pointerup', () => {
-      if (!stageDrag) return;
-      stageDrag = false;
-      if (els.imgWrap) els.imgWrap.classList.remove('is-orbiting');
-    });
-    els.imgWrap.addEventListener('pointermove', (e) => {
-      if (stageDrag || e.pointerType !== 'mouse' || reduced) return;
-      const rect = els.imgWrap.getBoundingClientRect();
-      const nx = Math.max(-1, Math.min(1, ((e.clientX - rect.left) / rect.width) * 2 - 1));
-      const ny = Math.max(-1, Math.min(1, ((e.clientY - rect.top) / rect.height) * 2 - 1));
-      stageRotY = nx * 10;
-      stageRotX = ny * 3.5;
-      applyStageTransform();
-    });
-    els.imgWrap.addEventListener('pointerleave', () => {
-      if (stageDrag) return;
-      stageRotY = 0;
-      stageRotX = 0;
-      applyStageTransform();
-    });
-  }
-
-  els.viewBtns.forEach((b) => b.addEventListener('click', () => setAngle(b.dataset.viewAngle)));
-  els.closeBtns.forEach((b) => b.addEventListener('click', closeDetail));
-  if (els.prevBtn) els.prevBtn.addEventListener('click', () => selectVehicle(currentIdx - 1));
-  if (els.nextBtn) els.nextBtn.addEventListener('click', () => selectVehicle(currentIdx + 1));
-
-  if (els.cta) {
-    els.cta.addEventListener('click', (e) => {
-      const target = document.getElementById('besuch');
-      if (target) {
-        e.preventDefault();
-        closeDetail();
-        setTimeout(() => {
-          target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
-          target.classList.add('search-target-highlight');
-          setTimeout(() => target.classList.remove('search-target-highlight'), 1900);
-        }, 200);
-      } else {
-        closeDetail();
+      if (e.pointerType === 'mouse') { mouse.x = e.clientX; mouse.y = e.clientY; }
+      if (!press || e.pointerId !== press.id) return;
+      if (!press.moved && Math.abs(e.clientX - press.x) > 6) {
+        press.moved = true; setHover(null); wall.classList.add('is-dragging');
       }
+      if (!press.moved) return;
+      const dx = e.clientX - press.last, dt = Math.max(1, e.timeStamp - press.time);
+      press.v = press.v * 0.5 + (-dx / dt * 1000) * 0.5;
+      press.last = e.clientX; press.time = e.timeStamp;
+      press.r.off -= dx; draw(press.r);
     });
+    let dragged = false;
+    function release(e, cancelled) {
+      if (!press || e.pointerId !== press.id) return;
+      const p = press; press = null;
+      wall.classList.remove('is-dragging');
+      dragged = p.moved || cancelled;
+      if (!p.moved) { snap(p.r, p.r.off); return; }
+      const v = e.timeStamp - p.time > 90 ? 0 : Math.max(-3500, Math.min(3500, p.v));
+      p.r.v = v; snap(p.r, p.r.off + v * 0.22);
+    }
+    window.addEventListener('pointerup', (e) => release(e, false));
+    window.addEventListener('pointercancel', (e) => release(e, true));
+    rowsEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('.wall-car');
+      if (!btn || (dragged && e.detail)) return;
+      const turned = btn.classList.contains('is-turned');
+      setHover(null);
+      openDetail(btn.dataset.id, btn, turned);
+    });
+    /* Trackpad: seitliches Wischen bewegt die Reihe */
+    let wheelTimer;
+    rowsEl.addEventListener('wheel', (e) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      const row = e.target.closest('.wall-row'); if (!row) return;
+      e.preventDefault();
+      const r = rowOf(row); cancelAnimationFrame(r.raf);
+      setHover(null); r.off += e.deltaX; draw(r);
+      clearTimeout(wheelTimer); wheelTimer = setTimeout(() => snap(r, r.off), 120);
+    }, { passive: false });
+
+    rowsEl.addEventListener('pointerover', (e) => {
+      if (e.pointerType !== 'mouse' || press) return;
+      setHover(e.target.closest('.wall-car'));
+    });
+    rowsEl.addEventListener('pointerleave', () => { if (!press) setHover(null); });
+    /* Tastatur: fokussiertes Auto ins Bild holen */
+    rowsEl.addEventListener('focusin', (e) => {
+      const btn = e.target.closest('.wall-car');
+      if (!btn || !btn.matches(':focus-visible')) return;
+      const r = rowOf(btn), i = +btn.dataset.pos, visible = Math.round(r.node.clientWidth / r.pitch);
+      const col = mod(i - Math.round(r.target / r.pitch), r.count);
+      if (col >= visible) { r.off = r.target = r.target + (col - visible + 1) * r.pitch; draw(r); }
+      setHover(btn);
+    });
+    rowsEl.addEventListener('focusout', (e) => { if (hovered && hovered === e.target.closest('.wall-car')) setHover(null); });
+
+    measure();
+    window.addEventListener('resize', measure);
   }
 
-  document.addEventListener('keydown', (e) => {
-    if (overlay.hidden) return;
-    if (e.key === 'Escape') {
+  /* ------------------------------------------------------- 2. FAHRZEUGKARTEN */
+  document.querySelectorAll('[data-showcase-open]').forEach((card) => {
+    const v = VEHICLES.find((x) => x.id === card.dataset.showcaseOpen), box = card.querySelector('.car-img');
+    if (!v || !box) return;
+    box.replaceChildren(carFigure(v));
+    box.querySelector('.car-front').alt = v.alt;
+    card.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') card.classList.add('is-turned'); });
+    card.addEventListener('pointerleave', () => card.classList.remove('is-turned'));
+    card.addEventListener('click', (e) => { e.preventDefault(); openDetail(v.id, card, card.classList.contains('is-turned')); });
+  });
+
+  /* --------------------------------------------------------- 3. DETAILANSICHT */
+  const view = el('div', 'pv');
+  view.id = 'showcase-detail'; view.hidden = true;
+  view.setAttribute('role', 'dialog'); view.setAttribute('aria-modal', 'true'); view.setAttribute('aria-labelledby', 'pv-name');
+  view.innerHTML = `
+    <div class="pv-stage">
+      <div class="pv-figure"></div>
+      <div class="pv-tools">
+        <button type="button" data-pv="prev" aria-label="Vorheriges Fahrzeug">←</button>
+        <button type="button" data-pv="turn">Drehen</button>
+        <button type="button" data-pv="next" aria-label="Nächstes Fahrzeug">→</button>
+      </div>
+    </div>
+    <aside class="pv-panel">
+      <div class="pv-top">
+        <p><button type="button" data-pv="close">Bestand</button> / <span data-f="name"></span></p>
+        <button type="button" data-pv="close" class="pv-close">Schließen</button>
+      </div>
+      <h2 class="pv-name" id="pv-name" data-f="name"></h2>
+      <p class="pv-price" data-f="price"></p>
+      <a class="pv-cta" data-pv="cta" href="index.html#besuch">Probefahrt anfragen</a>
+      <div class="pv-sections">
+        <details><summary><span>I.</span>Beschreibung</summary><p data-f="note"></p></details>
+        <details><summary><span>II.</span>Technische Daten</summary><dl data-specs></dl></details>
+        <details><summary><span>III.</span>Finanzierung</summary><p><span data-f="rate"></span>. Laufzeit und Anzahlung nach Ihrem Wunsch.</p></details>
+        <details><summary><span>IV.</span>Garantie &amp; Zulassung</summary><p>Auf Wunsch mit Gebrauchtwagengarantie. Wir melden an – Sie fahren los. [PRÜFEN]</p></details>
+      </div>
+      <ul class="pv-notes" data-notes></ul>
+    </aside>`;
+  document.body.append(view);
+  const $ = (s) => view.querySelector(s);
+  const figure = $('.pv-figure'), panel = $('.pv-panel');
+  let state = null; /* { index, source, closing } */
+
+  function fill(index, turned) {
+    const v = VEHICLES[index];
+    view.querySelectorAll('[data-f]').forEach((n) => { n.textContent = v[n.dataset.f]; });
+    $('[data-specs]').replaceChildren(...[['Modell', v.name + ' ' + v.variant], ['Baujahr', v.year], ['Leistung', v.power], ['Antrieb', v.drivetrain],
+      ['Getriebe', v.transmission], ['Kilometerstand', v.mileage], ['Farbe', v.color]].flatMap(([k, t]) => [el('dt', '', k), el('dd', '', t)]));
+    $('[data-notes]').replaceChildren(...[v.category, v.year, v.mileage, v.availability].map((t) => el('li', '', t)));
+    view.querySelectorAll('details').forEach((d, i) => { d.open = i === 0; });
+    figure.replaceChildren(carFigure(v));
+    figure.querySelector('.car-front').alt = v.alt;
+    figure.classList.toggle('is-turned', turned);
+    panel.scrollTop = 0;
+  }
+
+  const EASE = 'cubic-bezier(.22, 1, .36, 1)';
+  const sourceFig = () => state && state.source && state.source.querySelector('.car-fig');
+  /* Lage des Autos in der Wand, umgerechnet auf die große Darstellung */
+  function flight() {
+    const from = sourceFig(); if (!from) return null;
+    const a = from.getBoundingClientRect(), b = figure.getBoundingClientRect();
+    if (a.bottom < 0 || a.top > innerHeight || !b.width) return null;
+    return 'translate(' + (a.left - b.left) + 'px,' + (a.top - b.top) + 'px) scale(' + a.width / b.width + ')';
+  }
+  const behind = () => [...document.body.children].filter((n) => n !== view && n.tagName !== 'SCRIPT');
+
+  function openDetail(id, source, turned) {
+    if (state) return;
+    state = { index: Math.max(0, VEHICLES.findIndex((v) => v.id === id)), source, closing: false };
+    fill(state.index, !!turned);
+    view.hidden = false;
+    document.documentElement.classList.add('pv-lock');
+    behind().forEach((n) => { n.inert = true; });
+    const start = reduced ? null : flight();
+    if (start) {
+      sourceFig().style.visibility = 'hidden';
+      figure.animate([{ transform: start }, { transform: 'none' }], { duration: 750, easing: EASE });
+    }
+    void view.offsetWidth;
+    view.classList.add('is-open');
+    $('.pv-close').focus({ preventScroll: true });
+    history.pushState({ pv: true }, '');
+  }
+
+  function finish(done) {
+    const f = sourceFig(); if (f) f.style.visibility = '';
+    view.hidden = true;
+    document.documentElement.classList.remove('pv-lock');
+    behind().forEach((n) => { n.inert = false; });
+    const source = state.source; state = null;
+    if (source && !done) source.focus({ preventScroll: true });
+    if (done) done();
+  }
+  function closeDetail(done) {
+    if (!state || state.closing) return;
+    state.closing = true;
+    view.classList.remove('is-open');
+    if (reduced) { finish(done); return; }
+    const end = done ? null : flight();
+    if (end) figure.animate([{ transform: 'none' }, { transform: end }], { duration: 520, easing: EASE, fill: 'forwards' })
+      .finished.then((a) => { finish(done); a.cancel(); });
+    else setTimeout(() => finish(done), 320);
+  }
+  /* „Zurück“ (Browser oder Handy-Geste) schließt die Ansicht */
+  const requestClose = () => { if (state && !state.closing) { if (history.state && history.state.pv) history.back(); else closeDetail(); } };
+  window.addEventListener('popstate', () => closeDetail());
+  if (history.state && history.state.pv) history.replaceState(null, '');
+
+  function go(dir) {
+    if (!state || state.closing) return;
+    const f = sourceFig(); if (f) f.style.visibility = '';
+    state.source = null;
+    state.index = (state.index + dir + VEHICLES.length) % VEHICLES.length;
+    fill(state.index, false);
+    if (!reduced) figure.animate([{ transform: 'translateX(' + dir * 14 + '%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 480, easing: EASE });
+  }
+
+  view.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-pv]'); if (!btn) return;
+    const act = btn.dataset.pv;
+    if (act === 'close') requestClose();
+    else if (act === 'turn') figure.classList.toggle('is-turned');
+    else if (act === 'prev') go(-1);
+    else if (act === 'next') go(1);
+    else if (act === 'cta') {
+      const target = document.getElementById('besuch');
+      if (!target) return; /* fahrzeuge.html: normaler Link zur Startseite */
       e.preventDefault();
-      closeDetail();
-    } else if (e.key === 'ArrowLeft') {
-      e.preventDefault();
-      selectVehicle(currentIdx - 1);
-    } else if (e.key === 'ArrowRight') {
-      e.preventDefault();
-      selectVehicle(currentIdx + 1);
+      history.replaceState(null, '');
+      closeDetail(() => target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }));
     }
   });
-
-  /* Externe Trigger (z. B. Fahrzeugkarten auf fahrzeuge.html) */
-  document.querySelectorAll('[data-showcase-open]').forEach((el) => {
-    el.addEventListener('click', (e) => {
-      e.preventDefault();
-      openDetail(el.dataset.showcaseOpen);
-    });
+  document.addEventListener('keydown', (e) => {
+    if (!state) return;
+    if (e.key === 'Escape') { e.preventDefault(); requestClose(); }
+    else if (e.key === 'ArrowLeft') go(-1);
+    else if (e.key === 'ArrowRight') go(1);
   });
-
-  window.VoigtShowcase = { open: openDetail, close: closeDetail, vehicles: VEHICLES, getById: getVehicleById };
 })();
