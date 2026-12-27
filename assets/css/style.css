@@ -166,7 +166,6 @@ body.intro-done .hero-scroll { animation: fadeIn 1s 1s ease forwards; }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
 @media (max-width: 1023px) {
-  .hero-bg { object-position: 68% 50%; }
   .hero-content { bottom: 18%; }
 }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }

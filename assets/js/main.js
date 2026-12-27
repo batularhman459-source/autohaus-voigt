@@ -81,6 +81,21 @@
     words = Array.from(statement.querySelectorAll('.word'));
   }
 
+  /* ---------- Hero-Video: Querformat = BMW, Hochformat = Porsche ---------- */
+  const heroVideo = document.querySelector('.hero-bg');
+  if (heroVideo) {
+    const portrait = window.matchMedia('(max-aspect-ratio: 1/1)');
+    const pickVideo = () => {
+      const d = heroVideo.dataset;
+      heroVideo.poster = portrait.matches ? d.posterMobile : d.posterDesktop;
+      heroVideo.src = portrait.matches ? d.srcMobile : d.srcDesktop;
+      const p = heroVideo.play();
+      if (p && p.catch) p.catch(() => {});
+    };
+    pickVideo();
+    portrait.addEventListener('change', pickVideo);
+  }
+
   /* ---------- Hero schrumpft beim Scrollen, Quickbar erscheint ---------- */
   const hero = document.querySelector('.hero-frame');
   const nav = document.querySelector('.nav');

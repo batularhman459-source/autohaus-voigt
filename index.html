@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261227a">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261227b">
 </head>
 <body class="is-intro">
 
@@ -252,10 +252,11 @@
     <section class="hero" id="top" aria-label="Willkommen">
       <div class="hero-frame">
         <div class="hero-media" aria-hidden="true">
-          <!-- Hero-Video: ein Video, bildschirmfüllend (PC und Handy) -->
-          <video class="hero-bg" autoplay muted loop playsinline preload="auto" poster="assets/img/hero-poster.jpg?v=20261227a">
-            <source src="assets/video/hero.mp4?v=20261227a" type="video/mp4">
-          </video>
+          <!-- Hero-Video: Querformat = BMW, Hochformat (Handy) = Porsche.
+               assets/js/main.js lädt nur die passende Datei. -->
+          <video class="hero-bg" autoplay muted loop playsinline preload="auto"
+            data-src-desktop="assets/video/hero-desktop.mp4?v=20261227b" data-poster-desktop="assets/img/hero-poster-desktop.jpg?v=20261227b"
+            data-src-mobile="assets/video/hero-mobile.mp4?v=20261227b" data-poster-mobile="assets/img/hero-poster-mobile.jpg?v=20261227b"></video>
         </div>
         <div class="hero-noise" aria-hidden="true"></div>
         <div class="hero-shade" aria-hidden="true"></div>
@@ -430,6 +431,6 @@
     <a href="#besuch" class="primary">Probefahrt</a>
   </nav>
 
-  <script src="assets/js/main.js?v=20261227a"></script>
+  <script src="assets/js/main.js?v=20261227b"></script>
 </body>
 </html>

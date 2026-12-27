@@ -35,7 +35,7 @@ fahrzeuge.html        Fahrzeugbestand mit Filter
 assets/css/style.css  Alle Styles (Farben als CSS-Variablen in :root)
 assets/js/main.js     Intro, Scroll-Animationen, Menü, Filter
 assets/img/           Logo (Vektor-Pferd + Original)
-assets/video/hero.mp4 Hero-Video (BMW, Loop, stumm)
+assets/video/         hero-desktop.mp4 (BMW, quer), hero-mobile.mp4 (Porsche, hochkant)
 ```
 
 ## Noch offen
