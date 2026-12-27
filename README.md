@@ -33,14 +33,16 @@ npx serve -l 8000
 index.html            Startseite (Intro-Animation, Video-Hero, Highlights, Kontakt)
 fahrzeuge.html        Fahrzeugbestand mit Filter
 assets/css/style.css  Alle Styles (Farben als CSS-Variablen in :root)
-assets/js/main.js     Intro, Scroll-Animationen, Menü, Filter
+assets/js/main.js     Intro, Scroll-Animationen, Menü, Filter, Website-Suche
+assets/js/showcase.js Fahrzeug-Showcase und Detailansicht (Fahrzeugdaten stehen oben in der Datei)
+assets/img/cars/      Beispielbilder der Fahrzeuge (KI-generiert)
 assets/img/           Logo (Vektor-Pferd + Original)
-assets/video/         hero-desktop.mp4 (BMW, quer), hero-mobile.mp4 (Porsche, hochkant)
+assets/video/         hero-desktop.mp4 (BMW, quer), hero-mobile.mp4 (M4/M3, hochkant)
 ```
 
 ## Noch offen
 
 - Platzhalter in eckigen Klammern ersetzen: `[TELEFON]`, `[STRASSE NR.]`, `[ZEITEN]`, `[PREIS]` …
-- Echte Fotos statt der grauen Bildflächen
+- Echte Fotos statt der KI-Beispielautos und der grauen Bildflächen
 - Fahrzeugbestand an mobile.de anbinden
 - Impressum und Datenschutz

@@ -8,8 +8,8 @@
   <link rel="icon" type="image/svg+xml" href="assets/img/logo-pferd.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261227b">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:ital,wght@0,400;0,500;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261227e">
 </head>
 <body class="is-intro">
 
@@ -230,8 +230,8 @@
         <a href="#besuch">Kontakt</a>
       </nav>
       <div class="nav-icons">
-        <a href="fahrzeuge.html" class="icon-btn hide-m" aria-label="Fahrzeuge suchen">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></a>
+        <button type="button" class="icon-btn search-toggle" aria-label="Website durchsuchen" aria-expanded="false" aria-controls="site-search">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
         <a href="tel:" class="icon-btn" aria-label="Anrufen">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
         <button type="button" class="icon-btn menu-toggle" aria-label="Menü" aria-expanded="false" aria-controls="mobile-menu">
@@ -247,16 +247,45 @@
     <a href="#besuch">Kontakt</a>
   </nav>
 
+  <!-- ============ GLOBALE SUCHE ============ -->
+  <div class="search-overlay" id="site-search" role="dialog" aria-modal="true" aria-label="Website durchsuchen" hidden>
+    <div class="search-backdrop" data-search-close></div>
+    <div class="search-panel">
+      <div class="search-bar">
+        <svg class="search-bar-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input type="search" class="search-input" placeholder="Website durchsuchen … z. B. Golf, Finanzierung, Garantie" autocomplete="off" spellcheck="false" aria-label="Suchbegriff eingeben" aria-autocomplete="list" aria-controls="search-results">
+        <button type="button" class="search-clear" aria-label="Eingabe löschen" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+        <button type="button" class="search-close" data-search-close aria-label="Suche schließen">Esc</button>
+      </div>
+      <div class="search-suggestions" aria-label="Beliebte Suchbegriffe">
+        <span class="search-label">Beliebt</span>
+        <button type="button" class="search-chip" data-search-term="Golf">Golf</button>
+        <button type="button" class="search-chip" data-search-term="Finanzierung">Finanzierung</button>
+        <button type="button" class="search-chip" data-search-term="Verkaufen">Verkaufen</button>
+        <button type="button" class="search-chip" data-search-term="Garantie">Garantie</button>
+        <button type="button" class="search-chip" data-search-term="Probefahrt">Probefahrt</button>
+        <button type="button" class="search-chip" data-search-term="Kombi">Kombi</button>
+      </div>
+      <div class="search-results" id="search-results" role="listbox" aria-label="Suchergebnisse"></div>
+      <div class="search-empty" hidden>
+        <p class="search-empty-title">Keine Treffer gefunden</p>
+        <p class="search-empty-sub">Versuchen Sie ein anderes Schlagwort wie „BMW“, „Inzahlungnahme“, „Zulassung“ oder „Öffnungszeiten“.</p>
+      </div>
+    </div>
+  </div>
+
   <main>
     <!-- ============ HERO (Video) ============ -->
     <section class="hero" id="top" aria-label="Willkommen">
       <div class="hero-frame">
         <div class="hero-media" aria-hidden="true">
-          <!-- Hero-Video: Querformat = BMW, Hochformat (Handy) = Porsche.
+          <!-- Hero-Video: Querformat (PC) und Hochformat (Handy).
                assets/js/main.js lädt nur die passende Datei. -->
           <video class="hero-bg" autoplay muted loop playsinline preload="auto"
-            data-src-desktop="assets/video/hero-desktop.mp4?v=20261227b" data-poster-desktop="assets/img/hero-poster-desktop.jpg?v=20261227b"
-            data-src-mobile="assets/video/hero-mobile.mp4?v=20261227b" data-poster-mobile="assets/img/hero-poster-mobile.jpg?v=20261227b"></video>
+            data-src-desktop="assets/video/hero-desktop.mp4?v=20261227e" data-poster-desktop="assets/img/hero-poster-desktop.jpg?v=20261227e"
+            data-src-mobile="assets/video/hero-mobile.mp4?v=20261227e" data-poster-mobile="assets/img/hero-poster-mobile.jpg?v=20261227e"></video>
         </div>
         <div class="hero-noise" aria-hidden="true"></div>
         <div class="hero-shade" aria-hidden="true"></div>
@@ -274,44 +303,26 @@
       <p>Jedes Auto sorgfältig ausgewählt. Jedes Gespräch auf Augenhöhe.</p>
     </section>
 
-    <!-- ============ HIGHLIGHTS ============ -->
-    <section class="section section-alt" aria-labelledby="h-bestand">
-      <div class="container">
-        <div class="section-head">
-          <h2 id="h-bestand" class="h2 reveal">Aktuell im Bestand.</h2>
-          <a href="fahrzeuge.html" class="link-more">Alle Fahrzeuge ansehen
-            <svg aria-hidden="true" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 2l4 4-4 4"/></svg></a>
+    <!-- ============ INTERAKTIVER FAHRZEUG-SHOWCASE ============ -->
+    <section class="showcase" id="bestand" aria-labelledby="h-bestand">
+      <div class="showcase-head">
+        <div>
+          <span class="showcase-kicker">Bestand / Auswahl</span>
+          <h2 id="h-bestand" class="showcase-title">Fahrzeug-Showcase</h2>
         </div>
-        <div class="car-grid">
-          <a href="fahrzeuge.html" class="car reveal">
-            <div class="car-img"><svg aria-hidden="true" viewBox="0 0 116 44" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M18 36H4V28L10 23L28 20L44 10H74L88 20L106 24L112 28V36H98M84 36H32"/><path d="M33 20L46 13H57V20ZM62 13H72L82 20H62Z"/><circle cx="25" cy="36" r="7"/><circle cx="91" cy="36" r="7"/></svg></div>
-            <div class="car-body">
-              <span class="car-tag">Neu im Bestand</span>
-              <span class="car-name">Volkswagen Golf</span>
-              <span class="car-specs">1.5 TSI · 2021 · 48.200 km · Benzin</span>
-              <span class="car-price"><strong>[PREIS] €</strong><span>ab [RATE] €/Monat</span></span>
-            </div>
-          </a>
-          <a href="fahrzeuge.html" class="car reveal">
-            <div class="car-img"><svg aria-hidden="true" viewBox="0 0 116 44" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M18 36H4V28L10 23L28 20L44 10H74L88 20L106 24L112 28V36H98M84 36H32"/><path d="M33 20L46 13H57V20ZM62 13H72L82 20H62Z"/><circle cx="25" cy="36" r="7"/><circle cx="91" cy="36" r="7"/></svg></div>
-            <div class="car-body">
-              <span class="car-tag">Top-Zustand</span>
-              <span class="car-name">BMW 320d Touring</span>
-              <span class="car-specs">Automatik · 2020 · 76.500 km · Diesel</span>
-              <span class="car-price"><strong>[PREIS] €</strong><span>ab [RATE] €/Monat</span></span>
-            </div>
-          </a>
-          <a href="fahrzeuge.html" class="car reveal">
-            <div class="car-img"><svg aria-hidden="true" viewBox="0 0 116 44" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M18 36H4V28L10 23L28 20L44 10H74L88 20L106 24L112 28V36H98M84 36H32"/><path d="M33 20L46 13H57V20ZM62 13H72L82 20H62Z"/><circle cx="25" cy="36" r="7"/><circle cx="91" cy="36" r="7"/></svg></div>
-            <div class="car-body">
-              <span class="car-tag">Scheckheftgepflegt</span>
-              <span class="car-name">Škoda Octavia Combi</span>
-              <span class="car-specs">2.0 TDI · 2021 · 61.000 km · Diesel</span>
-              <span class="car-price"><strong>[PREIS] €</strong><span>ab [RATE] €/Monat</span></span>
-            </div>
+        <div class="showcase-head-right">
+          <span class="showcase-hint">Ziehen · Bewegen · Anklicken</span>
+          <a href="fahrzeuge.html" class="showcase-all">Alle Fahrzeuge
+            <svg aria-hidden="true" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 2l4 4-4 4"/></svg>
           </a>
         </div>
-        <p class="fineprint">Beispieldaten – der Bestand kommt später automatisch von mobile.de.</p>
+      </div>
+      <div class="showcase-stage" id="showcase-stage" role="region" aria-label="Interaktives Fahrzeug-Raster zum Ziehen und Erkunden">
+        <div class="showcase-canvas" id="showcase-canvas"></div>
+      </div>
+      <div class="showcase-foot">
+        <span>Autohaus Voigt · Geprüfte Studio-Auswahl</span>
+        <span>Beispieldaten – Bestand später live von mobile.de</span>
       </div>
     </section>
 
@@ -390,7 +401,7 @@
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer" id="footer">
     <div class="f-top f-stagger">
       <div class="f-brand">
         <a href="index.html" class="brand" aria-label="Autohaus Voigt – Startseite"><img src="assets/img/logo-pferd.svg" alt=""><span>VOIGT</span></a>
@@ -431,6 +442,62 @@
     <a href="#besuch" class="primary">Probefahrt</a>
   </nav>
 
-  <script src="assets/js/main.js?v=20261227b"></script>
+  <!-- ============ FAHRZEUG DETAIL-OVERLAY ============ -->
+  <div class="sd-overlay" id="showcase-detail" role="dialog" aria-modal="true" aria-labelledby="sd-title" hidden>
+    <div class="sd-top">
+      <span class="sd-counter" data-detail-counter>01 / 06</span>
+      <button type="button" class="sd-close" data-detail-close aria-label="Detailansicht schließen">
+        <span>Schließen</span>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="sd-main">
+      <div class="sd-stage-col">
+        <div class="sd-stage" data-detail-stage>
+          <button type="button" class="sd-arrow prev" data-detail-prev aria-label="Vorheriges Fahrzeug">
+            <svg aria-hidden="true" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2L4 6l4 4"/></svg>
+          </button>
+          <img class="sd-hero-img" data-detail-img src="assets/img/cars/vw-golf.webp" alt="Fahrzeugansicht" referrerPolicy="no-referrer">
+          <button type="button" class="sd-arrow next" data-detail-next aria-label="Nächstes Fahrzeug">
+            <svg aria-hidden="true" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 2l4 4-4 4"/></svg>
+          </button>
+        </div>
+        <div class="sd-views" role="group" aria-label="Fahrzeugansicht wechseln">
+          <button type="button" class="sd-view-btn" data-view-angle="three-quarter" aria-pressed="true">3/4 Front</button>
+          <button type="button" class="sd-view-btn" data-view-angle="front" aria-pressed="false">Frontal</button>
+          <button type="button" class="sd-view-btn" data-view-angle="side" aria-pressed="false">Profil</button>
+          <button type="button" class="sd-view-btn" data-view-angle="detail" aria-pressed="false">Detail</button>
+        </div>
+      </div>
+      <div class="sd-info-col">
+        <div>
+          <span class="sd-kicker" data-detail-category>Kompakt · 2021</span>
+          <h2 class="sd-title" id="sd-title" data-detail-title>Volkswagen Golf</h2>
+          <p class="sd-subtitle" data-detail-subtitle>1.5 TSI · 48.200 km · Schaltgetriebe</p>
+        </div>
+        <p class="sd-note" data-detail-note></p>
+        <dl class="sd-specs">
+          <div class="sd-spec-row"><dt>Modell</dt><dd data-spec="model"></dd></div>
+          <div class="sd-spec-row"><dt>Baujahr</dt><dd data-spec="year"></dd></div>
+          <div class="sd-spec-row"><dt>Leistung</dt><dd data-spec="power"></dd></div>
+          <div class="sd-spec-row"><dt>Antrieb</dt><dd data-spec="drivetrain"></dd></div>
+          <div class="sd-spec-row"><dt>Kilometerstand</dt><dd data-spec="mileage"></dd></div>
+          <div class="sd-spec-row"><dt>Farbe</dt><dd data-spec="color"></dd></div>
+          <div class="sd-spec-row"><dt>Preis</dt><dd data-spec="price"></dd></div>
+          <div class="sd-spec-row"><dt>Verfügbarkeit</dt><dd data-spec="availability"></dd></div>
+        </dl>
+        <div class="sd-actions">
+          <a href="#besuch" class="sd-cta" data-detail-cta>Probefahrt anfragen</a>
+          <a href="fahrzeuge.html" class="sd-secondary">Gesamtbestand ›</a>
+        </div>
+      </div>
+    </div>
+    <div class="sd-gallery-bar" aria-label="Weitere Fahrzeuge im Bestand">
+      <div class="sd-thumbs" data-detail-thumbs></div>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js?v=20261227e"></script>
+  <script src="assets/js/showcase.js?v=20261227e"></script>
 </body>
 </html>
