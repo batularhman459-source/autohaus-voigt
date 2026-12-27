@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261207b">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261227a">
 </head>
 <body class="is-intro">
 
@@ -248,22 +248,23 @@
   </nav>
 
   <main>
-    <!-- ============ HERO: Karte knallt rein, wächst beim Scrollen auf Vollbild ============ -->
-    <section class="scrolly" id="top" aria-label="Willkommen">
-      <div class="sc-sticky">
-        <h1 class="sc-word sc-top"><span>Autohaus</span></h1>
-        <p class="sc-word sc-bottom" aria-hidden="true"><span>Voigt</span></p>
-        <div class="sc-card" aria-hidden="true">
-          <div class="sc-media">
-            <video class="sc-video" autoplay muted loop playsinline preload="auto" poster="assets/img/hero-poster.jpg?v=20261207b">
-              <source src="assets/video/hero.mp4?v=20261207b" type="video/mp4">
-            </video>
-          </div>
+    <!-- ============ HERO (Video) ============ -->
+    <section class="hero" id="top" aria-label="Willkommen">
+      <div class="hero-frame">
+        <div class="hero-media" aria-hidden="true">
+          <!-- Hero-Video: ein Video, bildschirmfüllend (PC und Handy) -->
+          <video class="hero-bg" autoplay muted loop playsinline preload="auto" poster="assets/img/hero-poster.jpg?v=20261227a">
+            <source src="assets/video/hero.mp4?v=20261227a" type="video/mp4">
+          </video>
         </div>
-        <!-- Aufprall-Effekte: Blitz und Druckwelle -->
-        <div class="sc-flash" aria-hidden="true"></div>
-        <div class="sc-ring" aria-hidden="true"></div>
-        <div class="sc-cue" aria-hidden="true"><span></span></div>
+        <div class="hero-noise" aria-hidden="true"></div>
+        <div class="hero-shade" aria-hidden="true"></div>
+
+
+        <div class="hero-content">
+          <h1 class="hero-line"><span class="w">Fahrzeuge</span> <span class="w">mit</span> <span class="w">Charakter.</span></h1>
+        </div>
+        <a href="#main-start" class="hero-scroll" aria-label="Nach unten scrollen"><span></span></a>
       </div>
     </section>
 
@@ -429,7 +430,6 @@
     <a href="#besuch" class="primary">Probefahrt</a>
   </nav>
 
-  <script src="assets/js/main.js?v=20261207b"></script>
-  <script src="assets/js/scrolly.js?v=20261207b"></script>
+  <script src="assets/js/main.js?v=20261227a"></script>
 </body>
 </html>
