@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:ital,wght@0,400;0,500;1,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261227f">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261228a">
 </head>
 <body class="no-hero">
 
@@ -29,7 +29,7 @@
       <div class="nav-icons">
         <button type="button" class="icon-btn search-toggle" aria-label="Website durchsuchen" aria-expanded="false" aria-controls="site-search">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
-        <a href="tel:" class="icon-btn" aria-label="Anrufen">
+        <a href="tel:+4921956836833" class="icon-btn" aria-label="Anrufen">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
         <button type="button" class="icon-btn menu-toggle" aria-label="Menü" aria-expanded="false" aria-controls="mobile-menu">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 9h16M4 15h16"/></svg></button>
@@ -63,7 +63,7 @@
         <button type="button" class="search-chip" data-search-term="Verkaufen">Verkaufen</button>
         <button type="button" class="search-chip" data-search-term="Garantie">Garantie</button>
         <button type="button" class="search-chip" data-search-term="Probefahrt">Probefahrt</button>
-        <button type="button" class="search-chip" data-search-term="Kombi">Kombi</button>
+        <button type="button" class="search-chip" data-search-term="BMW">BMW</button>
       </div>
       <div class="search-results" id="search-results" role="listbox" aria-label="Suchergebnisse"></div>
       <div class="search-empty" hidden>
@@ -76,50 +76,19 @@
   <main>
     <section class="page-head" aria-labelledby="h-fz">
       <h1 id="h-fz" class="reveal">Fahrzeuge.</h1>
-      <p class="lead">[N] Autos, sofort verfügbar in Radevormwald.</p>
+      <p class="lead">Eine Auswahl aus unserem aktuellen Bestand in Radevormwald.</p>
     </section>
 
-    <div class="chips" role="group" aria-label="Nach Fahrzeugtyp filtern">
-      <button type="button" class="chip" data-filter="alle" aria-pressed="true">Alle</button>
-      <button type="button" class="chip" data-filter="kleinwagen" aria-pressed="false">Kleinwagen</button>
-      <button type="button" class="chip" data-filter="kompakt" aria-pressed="false">Kompakt</button>
-      <button type="button" class="chip" data-filter="kombi" aria-pressed="false">Kombi</button>
-      <button type="button" class="chip" data-filter="suv" aria-pressed="false">SUV</button>
+    <div class="chips" role="group" aria-label="Nach Marke filtern">
     </div>
 
     <section class="section section-alt" aria-label="Fahrzeugliste" style="padding-top: 56px">
       <div class="container">
         <div class="list-meta">
-          <span><span data-count>6</span> Ergebnisse</span>
-          <span>Sortiert nach: <strong style="color: var(--ink); font-weight: 500">Neueste</strong></span>
+          <span><span data-count></span> Ergebnisse</span>
         </div>
-        <div class="car-grid">
-          <a href="#car-golf" id="car-golf" class="car reveal" data-type="kompakt" data-showcase-open="golf">
-            <div class="car-img"><img src="assets/img/cars/vw-golf.webp" alt="Volkswagen Golf 1.5 TSI in Mondsteingrau Metallic" referrerPolicy="no-referrer"></div>
-            <div class="car-body"><span class="car-name">Volkswagen Golf</span><span class="car-specs">1.5 TSI · 2021 · 48.200 km · Benzin</span><span class="car-price"><strong>[PREIS] €</strong><span>Ansehen ›</span></span></div>
-          </a>
-          <a href="#car-bmw-320d" id="car-bmw-320d" class="car reveal" data-type="kombi" data-showcase-open="bmw-320d">
-            <div class="car-img"><img src="assets/img/cars/bmw-320d.webp" alt="BMW 320d Touring in Tiefseeblau Metallic" referrerPolicy="no-referrer"></div>
-            <div class="car-body"><span class="car-name">BMW 320d Touring</span><span class="car-specs">Automatik · 2020 · 76.500 km · Diesel</span><span class="car-price"><strong>[PREIS] €</strong><span>Ansehen ›</span></span></div>
-          </a>
-          <a href="#car-octavia" id="car-octavia" class="car reveal" data-type="kombi" data-showcase-open="octavia">
-            <div class="car-img"><img src="assets/img/cars/skoda-octavia.webp" alt="Škoda Octavia Combi 2.0 TDI in Graphitgrau Metallic" referrerPolicy="no-referrer"></div>
-            <div class="car-body"><span class="car-name">Škoda Octavia Combi</span><span class="car-specs">2.0 TDI · 2021 · 61.000 km · Diesel</span><span class="car-price"><strong>[PREIS] €</strong><span>Ansehen ›</span></span></div>
-          </a>
-          <a href="#car-corsa" id="car-corsa" class="car reveal" data-type="kleinwagen" data-showcase-open="corsa">
-            <div class="car-img"><img src="assets/img/cars/opel-corsa.webp" alt="Opel Corsa 1.2 in Champagnergrau Metallic" referrerPolicy="no-referrer"></div>
-            <div class="car-body"><span class="car-name">Opel Corsa</span><span class="car-specs">1.2 · 2022 · 22.900 km · Benzin</span><span class="car-price"><strong>[PREIS] €</strong><span>Ansehen ›</span></span></div>
-          </a>
-          <a href="#car-a180" id="car-a180" class="car reveal" data-type="kompakt" data-showcase-open="a180">
-            <div class="car-img"><img src="assets/img/cars/mercedes-a180.webp" alt="Mercedes-Benz A 180 in Obsidianschwarz Metallic" referrerPolicy="no-referrer"></div>
-            <div class="car-body"><span class="car-name">Mercedes-Benz A 180</span><span class="car-specs">Automatik · 2019 · 68.400 km · Benzin</span><span class="car-price"><strong>[PREIS] €</strong><span>Ansehen ›</span></span></div>
-          </a>
-          <a href="#car-yaris" id="car-yaris" class="car reveal" data-type="kleinwagen" data-showcase-open="yaris">
-            <div class="car-img"><img src="assets/img/cars/toyota-yaris.webp" alt="Toyota Yaris Hybrid in Waldgrün Metallic" referrerPolicy="no-referrer"></div>
-            <div class="car-body"><span class="car-name">Toyota Yaris Hybrid</span><span class="car-specs">Automatik · 2022 · 31.700 km · Hybrid</span><span class="car-price"><strong>[PREIS] €</strong><span>Ansehen ›</span></span></div>
-          </a>
-        </div>
-        <p class="fineprint">Beispieldaten – Listung wird später live aus mobile.de gespiegelt.</p>
+        <div class="car-grid"></div>
+        <p class="fineprint">Stand 27.12.2026, Zwischenverkauf vorbehalten. <a href="https://home.mobile.de/AUTOHAUSVOIGTGMBH" target="_blank" rel="noopener">Alle Fahrzeuge auf mobile.de ansehen</a></p>
       </div>
     </section>
   </main>
@@ -128,15 +97,15 @@
     <div class="f-top f-stagger">
       <div class="f-brand">
         <a href="index.html" class="brand" aria-label="Autohaus Voigt – Startseite"><img src="assets/img/logo-pferd.svg" alt=""><span>VOIGT</span></a>
-        <address>Autohaus Voigt<br>[STRASSE NR.]<br>[PLZ] Radevormwald</address>
-        <a href="tel:">[TELEFON]</a>
+        <address>Autohaus Voigt<br>Erlenbacherstr. 4<br>42477 Radevormwald</address>
+        <a href="tel:+4921956836833">02195 6836833</a>
       </div>
       <div class="f-cols f-stagger">
         <div class="f-col"><p>Fahrzeuge</p><ul>
           <li><a href="fahrzeuge.html">Bestand</a></li>
-          <li><a href="fahrzeuge.html">Kleinwagen</a></li>
-          <li><a href="fahrzeuge.html">Kombi</a></li>
-          <li><a href="fahrzeuge.html">SUV</a></li></ul></div>
+          <li><a href="fahrzeuge.html?filter=volkswagen">Volkswagen</a></li>
+          <li><a href="fahrzeuge.html?filter=bmw">BMW</a></li>
+          <li><a href="fahrzeuge.html?filter=mercedes-benz">Mercedes-Benz</a></li></ul></div>
         <div class="f-col"><p>Service</p><ul>
           <li><a href="index.html#verkaufen">Auto verkaufen</a></li>
           <li><a href="index.html#finanzieren">Finanzierung</a></li>
@@ -149,7 +118,7 @@
         <div class="f-col"><p>Rechtliches</p><ul>
           <li><a href="#">Impressum</a></li>
           <li><a href="#">Datenschutz</a></li>
-          <li><a href="#">mobile.de</a></li></ul></div>
+          <li><a href="https://home.mobile.de/AUTOHAUSVOIGTGMBH" target="_blank" rel="noopener">mobile.de</a></li></ul></div>
       </div>
     </div>
     <p class="f-word fx" aria-hidden="true">VOIGT</p>
@@ -160,11 +129,12 @@
   </footer>
 
   <nav class="quickbar" aria-label="Schnellkontakt">
-    <a href="tel:">Anrufen</a>
+    <a href="tel:+4921956836833">Anrufen</a>
     <a href="index.html#besuch" class="primary">Probefahrt</a>
   </nav>
 
-  <script src="assets/js/main.js?v=20261227f"></script>
-  <script src="assets/js/showcase.js?v=20261227f"></script>
+  <script src="assets/js/cars.js?v=20261228a"></script>
+  <script src="assets/js/main.js?v=20261228a"></script>
+  <script src="assets/js/showcase.js?v=20261228a"></script>
 </body>
 </html>

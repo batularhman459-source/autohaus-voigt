@@ -3,121 +3,18 @@
    Ziehen: jede Reihe läuft für sich endlos seitlich
    Klick:  Auto fliegt aus der Wand und wird groß, Info-Spalte fährt herein
 
-   Eigenes Bild für die gedrehte Ansicht: beim Fahrzeug `side: 'assets/img/cars/….webp'`
-   eintragen (gleiches Format, 1120 × 600, freigestellt). Ohne `side` wird das Bild gespiegelt. */
+   Fahrzeuge und Bildnamen: assets/js/cars.js */
 (function () {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const VEHICLES = [
-    {
-      id: 'golf',
-      name: 'Volkswagen Golf',
-      variant: '1.5 TSI',
-      category: 'Kompakt',
-      year: '2021',
-      power: '130 PS / 96 kW',
-      drivetrain: 'Benzin · Frontantrieb',
-      transmission: 'Schaltgetriebe',
-      mileage: '48.200 km',
-      price: '[PREIS] €',
-      rate: 'ab [RATE] €/Monat',
-      availability: 'Sofort verfügbar',
-      color: 'Mondsteingrau Metallic',
-      image: 'assets/img/cars/vw-golf.webp',
-      alt: 'Volkswagen Golf 1.5 TSI in Mondsteingrau Metallic – Studioansicht',
-      note: 'Neu im Bestand. Technisch geprüft, gepflegtes Nichtraucherfahrzeug mit lückenloser Historie.'
-    },
-    {
-      id: 'bmw-320d',
-      name: 'BMW 320d Touring',
-      variant: 'Automatik',
-      category: 'Kombi',
-      year: '2020',
-      power: '190 PS / 140 kW',
-      drivetrain: 'Diesel · Heckantrieb',
-      transmission: '8-Gang Automatik',
-      mileage: '76.500 km',
-      price: '[PREIS] €',
-      rate: 'ab [RATE] €/Monat',
-      availability: 'Sofort verfügbar',
-      color: 'Tiefseeblau Metallic',
-      image: 'assets/img/cars/bmw-320d.webp',
-      alt: 'BMW 320d Touring in Tiefseeblau Metallic – Studioansicht',
-      note: 'Top-Zustand. Langstreckenfahrzeug mit großzügigem Laderaum und präziser Automatik.'
-    },
-    {
-      id: 'octavia',
-      name: 'Škoda Octavia Combi',
-      variant: '2.0 TDI',
-      category: 'Kombi',
-      year: '2021',
-      power: '150 PS / 110 kW',
-      drivetrain: 'Diesel · Frontantrieb',
-      transmission: 'Schaltgetriebe',
-      mileage: '61.000 km',
-      price: '[PREIS] €',
-      rate: 'ab [RATE] €/Monat',
-      availability: 'Sofort verfügbar',
-      color: 'Graphitgrau Metallic',
-      image: 'assets/img/cars/skoda-octavia.webp',
-      alt: 'Škoda Octavia Combi 2.0 TDI in Graphitgrau Metallic – Studioansicht',
-      note: 'Scheckheftgepflegt. Souveräner Alltagsbegleiter mit viel Platz und geringem Verbrauch.'
-    },
-    {
-      id: 'corsa',
-      name: 'Opel Corsa',
-      variant: '1.2',
-      category: 'Kleinwagen',
-      year: '2022',
-      power: '100 PS / 74 kW',
-      drivetrain: 'Benzin · Frontantrieb',
-      transmission: 'Schaltgetriebe',
-      mileage: '22.900 km',
-      price: '[PREIS] €',
-      rate: 'ab [RATE] €/Monat',
-      availability: 'Sofort verfügbar',
-      color: 'Champagnergrau Metallic',
-      image: 'assets/img/cars/opel-corsa.webp',
-      alt: 'Opel Corsa 1.2 in Champagnergrau Metallic mit schwarzem Dach – Studioansicht',
-      note: 'Wendig, modern und sparsam. Geringe Laufleistung, ideal für Stadt und Pendelstrecke.'
-    },
-    {
-      id: 'a180',
-      name: 'Mercedes-Benz A 180',
-      variant: 'Automatik',
-      category: 'Kompakt',
-      year: '2019',
-      power: '136 PS / 100 kW',
-      drivetrain: 'Benzin · Frontantrieb',
-      transmission: '7G-DCT Automatik',
-      mileage: '68.400 km',
-      price: '[PREIS] €',
-      rate: 'ab [RATE] €/Monat',
-      availability: 'Sofort verfügbar',
-      color: 'Obsidianschwarz Metallic',
-      image: 'assets/img/cars/mercedes-a180.webp',
-      alt: 'Mercedes-Benz A 180 in Obsidianschwarz Metallic – Studioansicht',
-      note: 'Zeitloses Design mit hohem Fahrkomfort und durchdachter Serienausstattung.'
-    },
-    {
-      id: 'yaris',
-      name: 'Toyota Yaris Hybrid',
-      variant: 'Automatik',
-      category: 'Kleinwagen',
-      year: '2022',
-      power: '116 PS / 85 kW',
-      drivetrain: 'Vollhybrid · Frontantrieb',
-      transmission: 'e-CVT Automatik',
-      mileage: '31.700 km',
-      price: '[PREIS] €',
-      rate: 'ab [RATE] €/Monat',
-      availability: 'Sofort verfügbar',
-      color: 'Waldgrün Metallic',
-      image: 'assets/img/cars/toyota-yaris.webp',
-      alt: 'Toyota Yaris Hybrid in Waldgrün Metallic – Studioansicht',
-      note: 'Effizienter Vollhybrid mit entspannter Automatik und zuverlässiger Großserientechnik.'
-    }
-  ];
+  const VEHICLES = (window.VOIGT_CARS || []).map((c) => ({
+    ...c,
+    image: 'assets/img/cars/' + c.id + '/front.webp',
+    side: 'assets/img/cars/' + c.id + '/side.webp',
+    photos: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => 'assets/img/cars/' + c.id + '/' + n + '.webp'),
+    alt: c.name + ', ' + c.color
+  }));
+  if (!VEHICLES.length) return;
 
   const el = (tag, cls, text) => {
     const n = document.createElement(tag);
@@ -133,10 +30,9 @@
     img.draggable = false; img.decoding = 'async';
     return img;
   }
-  const sideImage = (v) => carImage(v.side || v.image, 'car-side' + (v.side ? '' : ' is-mirror'));
   function carFigure(v) {
     const fig = el('span', 'car-fig');
-    fig.append(carImage(v.image, 'car-front'), sideImage(v));
+    fig.append(carImage(v.image, 'car-front'), carImage(v.side, 'car-side'));
     return fig;
   }
 
@@ -145,8 +41,10 @@
   if (rowsEl) {
     const wall = rowsEl.closest('.wall');
     const tag = document.getElementById('wall-tag');
-    /* Reihenfolge je Reihe, damit nie zweimal dasselbe Auto übereinander steht */
-    const ORDER = [[0, 1, 2, 3, 4, 5], [3, 5, 0, 4, 1, 2], [2, 4, 1, 5, 0, 3], [5, 0, 3, 1, 2, 4], [1, 3, 5, 2, 4, 0]];
+    /* Jedes Auto einmal; nur die letzte Reihe wird bei Bedarf von vorne aufgefüllt */
+    const size = window.innerWidth <= 700 ? 4 : 5;
+    const ORDER = [];
+    for (let i = 0; i < VEHICLES.length; i += size) ORDER.push(Array.from({ length: size }, (_, k) => (i + k) % VEHICLES.length));
     const mod = (a, n) => ((a % n) + n) % n;
     const mouse = { x: -1, y: -1 };
     let hovered = null, press = null;
@@ -160,7 +58,7 @@
           btn.type = 'button';
           btn.dataset.id = v.id; btn.dataset.pos = i;
           if (copy) { btn.tabIndex = -1; btn.setAttribute('aria-hidden', 'true'); }
-          else btn.setAttribute('aria-label', v.name + ' ' + v.variant + ' ansehen');
+          else btn.setAttribute('aria-label', v.name + ', ' + v.price + ', ansehen');
           btn.append(carFigure(v), el('span', 'wall-name', v.name));
           track.append(btn);
         });
@@ -304,6 +202,7 @@
   view.innerHTML = `
     <div class="pv-stage">
       <div class="pv-figure"></div>
+      <img class="pv-photo" alt="" hidden>
       <div class="pv-tools">
         <button type="button" data-pv="prev" aria-label="Vorheriges Fahrzeug">←</button>
         <button type="button" data-pv="turn">Drehen</button>
@@ -318,10 +217,12 @@
       <h2 class="pv-name" id="pv-name" data-f="name"></h2>
       <p class="pv-price" data-f="price"></p>
       <a class="pv-cta" data-pv="cta" href="index.html#besuch">Probefahrt anfragen</a>
+      <p class="pv-hint" data-hint hidden></p>
+      <div class="pv-photos" data-photos aria-label="Fotos"></div>
       <div class="pv-sections">
-        <details><summary><span>I.</span>Beschreibung</summary><p data-f="note"></p></details>
+        <details><summary><span>I.</span>Ausstattung</summary><ul data-equipment></ul></details>
         <details><summary><span>II.</span>Technische Daten</summary><dl data-specs></dl></details>
-        <details><summary><span>III.</span>Finanzierung</summary><p><span data-f="rate"></span>. Laufzeit und Anzahlung nach Ihrem Wunsch.</p></details>
+        <details><summary><span>III.</span>Finanzierung</summary><p>Finanzierung möglich. Laufzeit und Anzahlung nach Ihrem Wunsch – wir rechnen Ihnen gern ein Angebot aus.</p></details>
         <details><summary><span>IV.</span>Garantie &amp; Zulassung</summary><p>Auf Wunsch mit Gebrauchtwagengarantie. Wir melden an – Sie fahren los. [PRÜFEN]</p></details>
       </div>
       <ul class="pv-notes" data-notes></ul>
@@ -331,12 +232,30 @@
   const figure = $('.pv-figure'), panel = $('.pv-panel');
   let state = null; /* { index, source, closing } */
 
+  /* Foto groß auf der Bühne; null zeigt wieder das freigestellte Auto */
+  function showPhoto(src) {
+    const img = $('.pv-photo');
+    if (src) { img.src = src; img.alt = 'Foto: ' + VEHICLES[state.index].name; }
+    img.hidden = !src;
+    view.querySelectorAll('[data-pv="photo"]').forEach((b) => b.setAttribute('aria-pressed', String(!!src && b.dataset.src === src)));
+  }
+
   function fill(index, turned) {
     const v = VEHICLES[index];
     view.querySelectorAll('[data-f]').forEach((n) => { n.textContent = v[n.dataset.f]; });
-    $('[data-specs]').replaceChildren(...[['Modell', v.name + ' ' + v.variant], ['Baujahr', v.year], ['Leistung', v.power], ['Antrieb', v.drivetrain],
-      ['Getriebe', v.transmission], ['Kilometerstand', v.mileage], ['Farbe', v.color]].flatMap(([k, t]) => [el('dt', '', k), el('dd', '', t)]));
-    $('[data-notes]').replaceChildren(...[v.category, v.year, v.mileage, v.availability].map((t) => el('li', '', t)));
+    $('[data-specs]').replaceChildren(...[['Erstzulassung', v.first], ['Kilometerstand', v.km], ['Leistung', v.power], ['Hubraum', v.engine], ['Kraftstoff', v.fuel],
+      ['Getriebe', v.gear], ['Karosserie', v.type], ['Farbe', v.color], ['HU bis', v.hu], ['Schadstoffklasse', v.norm], ['Fahrzeughalter', v.owners]]
+      .filter(([, t]) => t).flatMap(([k, t]) => [el('dt', '', k), el('dd', '', t)]));
+    $('[data-equipment]').replaceChildren(...v.equipment.map((t) => el('li', '', t)));
+    $('[data-notes]').replaceChildren(...[v.type, 'EZ ' + v.first, v.km, v.power.split(' / ')[0] + ' · ' + v.fuel].map((t) => el('li', '', t)));
+    $('[data-hint]').textContent = v.hint || ''; $('[data-hint]').hidden = !v.hint;
+    $('[data-photos]').replaceChildren(...v.photos.map((src, i) => {
+      const b = el('button'), img = el('img');
+      b.type = 'button'; b.dataset.pv = 'photo'; b.dataset.src = src; b.setAttribute('aria-label', 'Foto ' + (i + 1) + ' groß zeigen');
+      img.src = src; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+      b.append(img); return b;
+    }));
+    showPhoto(null);
     view.querySelectorAll('details').forEach((d, i) => { d.open = i === 0; });
     figure.replaceChildren(carFigure(v));
     figure.querySelector('.car-front').alt = v.alt;
@@ -385,6 +304,7 @@
   function closeDetail(done) {
     if (!state || state.closing) return;
     state.closing = true;
+    showPhoto(null);
     view.classList.remove('is-open');
     if (reduced) { finish(done); return; }
     const end = done ? null : flight();
@@ -410,7 +330,8 @@
     const btn = e.target.closest('[data-pv]'); if (!btn) return;
     const act = btn.dataset.pv;
     if (act === 'close') requestClose();
-    else if (act === 'turn') figure.classList.toggle('is-turned');
+    else if (act === 'turn') { if ($('.pv-photo').hidden) figure.classList.toggle('is-turned'); else showPhoto(null); }
+    else if (act === 'photo') showPhoto(btn.getAttribute('aria-pressed') === 'true' ? null : btn.dataset.src);
     else if (act === 'prev') go(-1);
     else if (act === 'next') go(1);
     else if (act === 'cta') {

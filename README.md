@@ -34,16 +34,16 @@ index.html            Startseite (Intro-Animation, Video-Hero, Highlights, Konta
 fahrzeuge.html        Fahrzeugbestand mit Filter
 assets/css/style.css  Alle Styles (Farben als CSS-Variablen in :root)
 assets/js/main.js     Intro, Scroll-Animationen, Menü, Filter, Website-Suche
-assets/js/showcase.js Fahrzeug-Wand (Drehen beim Hover, Reihen ziehen) und Detailansicht;
-                      Fahrzeugdaten stehen oben in der Datei, `side` = eigenes Bild der gedrehten Ansicht
-assets/img/cars/      Beispielbilder der Fahrzeuge (KI-generiert)
+assets/js/cars.js     Fahrzeugbestand: Name, Preis, Daten (hier pflegen)
+assets/js/showcase.js Fahrzeug-Wand (Drehen beim Hover, Reihen ziehen) und Detailansicht
+assets/img/cars/      Pro Auto ein Ordner: front.webp, side.webp (freigestellt), 1–8.webp (Fotos)
 assets/img/           Logo (Vektor-Pferd + Original)
 assets/video/         hero-desktop.mp4 (BMW, quer), hero-mobile.mp4 (M4/M3, hochkant)
 ```
 
 ## Noch offen
 
-- Platzhalter in eckigen Klammern ersetzen: `[TELEFON]`, `[STRASSE NR.]`, `[ZEITEN]`, `[PREIS]` …
-- Echte Fotos statt der KI-Beispielautos und der grauen Bildflächen
-- Fahrzeugbestand an mobile.de anbinden
+- Platzhalter ersetzen: Öffnungszeiten `[ZEITEN]`, Angaben mit `[PRÜFEN]`
+- Fotos für die grauen Bildflächen (Übergabe, Innenraum, Gebäude)
+- Restlicher Bestand (19 von 65 Autos sind drin, Stand 27.12.2026) oder Anbindung an mobile.de
 - Impressum und Datenschutz

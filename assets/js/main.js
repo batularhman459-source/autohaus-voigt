@@ -138,6 +138,31 @@
   onScroll();
 
   /* ---------- Fahrzeugfilter ---------- */
+  const CARS = window.VOIGT_CARS || [];
+  const brandKey = (b) => b.toLowerCase();
+  const brands = [...new Set(CARS.map((c) => c.brand))].sort((x, y) =>
+    CARS.filter((c) => c.brand === y).length - CARS.filter((c) => c.brand === x).length);
+  const grid = document.querySelector('.car-grid');
+  const chipBox = document.querySelector('.chips');
+  if (grid && chipBox) {
+    ['Alle', ...brands].forEach((b, i) => {
+      const chip = document.createElement('button');
+      chip.type = 'button'; chip.className = 'chip'; chip.textContent = b;
+      chip.dataset.filter = i ? brandKey(b) : 'alle';
+      chip.setAttribute('aria-pressed', String(!i));
+      chipBox.append(chip);
+    });
+    CARS.forEach((c) => {
+      const card = document.createElement('a');
+      card.href = '#car-' + c.id; card.id = 'car-' + c.id; card.className = 'car';
+      card.dataset.type = brandKey(c.brand); card.dataset.showcaseOpen = c.id;
+      card.innerHTML = '<div class="car-img"></div><div class="car-body"><span class="car-name"></span><span class="car-specs"></span><span class="car-price"><strong></strong><span>Ansehen ›</span></span></div>';
+      card.querySelector('.car-name').textContent = c.name;
+      card.querySelector('.car-specs').textContent = [c.first, c.km, c.power.split(' / ')[0], c.fuel].join(' · ');
+      card.querySelector('.car-price strong').textContent = c.price;
+      grid.append(card);
+    });
+  }
   const chips = document.querySelectorAll('.chip[data-filter]');
   const cars = document.querySelectorAll('.car[data-type]');
   const count = document.querySelector('[data-count]');
@@ -152,6 +177,7 @@
     });
     if (count) count.textContent = n;
   }
+  if (count) count.textContent = cars.length;
   chips.forEach((chip) => chip.addEventListener('click', () => applyFilter(chip.dataset.filter)));
 
   /* ---------- Sprung & kurzes Hervorheben ---------- */
@@ -216,54 +242,14 @@
         .replace(/[\u0300-\u036f]/g, '');
 
     const SITE_INDEX = [
-      {
-        title: 'Volkswagen Golf',
+      ...CARS.map((c) => ({
+        title: c.name,
         category: 'Fahrzeug',
-        snippet: '1.5 TSI · 2021 · 48.200 km · Benzin · Kompakt · Neu im Bestand',
-        keywords: 'vw volkswagen golf 1.5 tsi 2021 48200 48.200 benzin kompakt neu im bestand auto gebraucht',
-        href: 'fahrzeuge.html#car-golf',
+        snippet: [c.first, c.km, c.power.split(' / ')[0], c.fuel, c.price].join(' · '),
+        keywords: [c.brand, c.brand === 'Volkswagen' ? 'vw' : '', c.type, c.color, c.gear, ...c.equipment, 'auto gebraucht'].join(' '),
+        href: 'fahrzeuge.html#car-' + c.id,
         filter: 'alle'
-      },
-      {
-        title: 'BMW 320d Touring',
-        category: 'Fahrzeug',
-        snippet: 'Automatik · 2020 · 76.500 km · Diesel · Kombi · Top-Zustand',
-        keywords: 'bmw 320d touring automatik 2020 76500 76.500 diesel kombi top zustand auto gebraucht',
-        href: 'fahrzeuge.html#car-bmw-320d',
-        filter: 'alle'
-      },
-      {
-        title: 'Škoda Octavia Combi',
-        category: 'Fahrzeug',
-        snippet: '2.0 TDI · 2021 · 61.000 km · Diesel · Kombi · Scheckheftgepflegt',
-        keywords: 'skoda škoda octavia combi kombi 2.0 tdi 2021 61000 61.000 diesel scheckheftgepflegt auto gebraucht',
-        href: 'fahrzeuge.html#car-octavia',
-        filter: 'alle'
-      },
-      {
-        title: 'Opel Corsa',
-        category: 'Fahrzeug',
-        snippet: '1.2 · 2022 · 22.900 km · Benzin · Kleinwagen',
-        keywords: 'opel corsa 1.2 2022 22900 22.900 benzin kleinwagen auto gebraucht',
-        href: 'fahrzeuge.html#car-corsa',
-        filter: 'alle'
-      },
-      {
-        title: 'Mercedes-Benz A 180',
-        category: 'Fahrzeug',
-        snippet: 'Automatik · 2019 · 68.400 km · Benzin · Kompakt',
-        keywords: 'mercedes benz a 180 a180 automatik 2019 68400 68.400 benzin kompakt auto gebraucht',
-        href: 'fahrzeuge.html#car-a180',
-        filter: 'alle'
-      },
-      {
-        title: 'Toyota Yaris Hybrid',
-        category: 'Fahrzeug',
-        snippet: 'Automatik · 2022 · 31.700 km · Hybrid · Kleinwagen',
-        keywords: 'toyota yaris hybrid automatik 2022 31700 31.700 kleinwagen elektro auto gebraucht',
-        href: 'fahrzeuge.html#car-yaris',
-        filter: 'alle'
-      },
+      })),
       {
         title: 'Alle Fahrzeuge & Bestand',
         category: 'Seite',
@@ -272,38 +258,14 @@
         href: 'fahrzeuge.html',
         filter: 'alle'
       },
-      {
-        title: 'Kleinwagen',
-        category: 'Kategorie',
-        snippet: 'Fahrzeugliste filtern: Kleinwagen wie Opel Corsa & Toyota Yaris Hybrid.',
-        keywords: 'kleinwagen stadtauto klein filter corsa yaris',
-        href: 'fahrzeuge.html?filter=kleinwagen#h-fz',
-        filter: 'kleinwagen'
-      },
-      {
-        title: 'Kompaktklasse',
-        category: 'Kategorie',
-        snippet: 'Fahrzeugliste filtern: Kompakte wie Volkswagen Golf & Mercedes-Benz A 180.',
-        keywords: 'kompakt kompaktklasse golf a 180 mercedes filter',
-        href: 'fahrzeuge.html?filter=kompakt#h-fz',
-        filter: 'kompakt'
-      },
-      {
-        title: 'Kombi',
-        category: 'Kategorie',
-        snippet: 'Fahrzeugliste filtern: Kombis wie BMW 320d Touring & Škoda Octavia Combi.',
-        keywords: 'kombi combi touring familienauto platz bmw skoda octavia filter',
-        href: 'fahrzeuge.html?filter=kombi#h-fz',
-        filter: 'kombi'
-      },
-      {
-        title: 'SUV',
-        category: 'Kategorie',
-        snippet: 'Fahrzeugliste filtern: Aktuelle SUV-Angebote im Bestand ansehen.',
-        keywords: 'suv gelaendewagen filter',
-        href: 'fahrzeuge.html?filter=suv#h-fz',
-        filter: 'suv'
-      },
+      ...brands.map((b) => ({
+        title: b,
+        category: 'Marke',
+        snippet: 'Alle Fahrzeuge von ' + b + ' in unserer Auswahl.',
+        keywords: 'marke filter ' + b,
+        href: 'fahrzeuge.html?filter=' + brandKey(b) + '#h-fz',
+        filter: brandKey(b)
+      })),
       {
         title: 'Startseite – Fahrzeuge mit Charakter',
         category: 'Bereich',
