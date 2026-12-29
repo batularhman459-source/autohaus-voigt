@@ -37,13 +37,12 @@ assets/js/main.js     Intro, Scroll-Animationen, Menü, Filter, Website-Suche
 assets/js/cars.js     Fahrzeugbestand: Name, Preis, Daten (hier pflegen)
 assets/js/showcase.js Fahrzeug-Wand (Drehen beim Hover, Reihen ziehen) und Detailansicht
 assets/img/cars/      Pro Auto ein Ordner: front.webp, side.webp (freigestellt), 1–8.webp (Fotos)
-assets/img/           Logo (Vektor-Pferd + Original)
+assets/img/           Logo (Vektor-Pferd + Original), Fotos für Verkaufen, Finanzieren, Halle
 assets/video/         hero-desktop.mp4 (BMW, quer), hero-mobile.mp4 (M4/M3, hochkant)
 ```
 
 ## Noch offen
 
 - Platzhalter ersetzen: Öffnungszeiten `[ZEITEN]`, Angaben mit `[PRÜFEN]`
-- Fotos für die grauen Bildflächen (Übergabe, Innenraum, Gebäude)
 - Restlicher Bestand (19 von 65 Autos sind drin, Stand 27.12.2026) oder Anbindung an mobile.de
 - Impressum und Datenschutz

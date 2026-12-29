@@ -13,8 +13,6 @@
   --dark-2: #1C1C1E;
   --gold: #8A6A2F;
   --accent: var(--ink);
-  --radius-l: 28px;
-  --radius-m: 22px;
   --ease-out: cubic-bezier(.22, 1, .36, 1);
   --ease-io: cubic-bezier(.65, 0, .35, 1);
   --font: "Inter", system-ui, -apple-system, sans-serif;
@@ -323,28 +321,26 @@ body.intro-done .hero-scroll { animation: fadeIn 1s 1s ease forwards; }
 .fineprint { margin-top: 20px; font-size: 12px; color: var(--muted); }
 
 /* ---------- Fahrzeugkarten ---------- */
-.car-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
-.car {
-  background: #fff; border-radius: var(--radius-m); overflow: hidden; display: flex; flex-direction: column;
-  transition: transform .5s var(--ease-out), box-shadow .5s var(--ease-out);
-}
-.car:hover { opacity: 1; transform: translateY(-4px); box-shadow: 0 18px 40px rgba(0,0,0,.08); }
-.car-img { aspect-ratio: 16 / 10; background: #F3EFE8; display: flex; align-items: center; justify-content: center; color: #BDBDB9; overflow: hidden; padding: 14px 26px; }
-.car-img svg { width: 150px; }
-.car-body { padding: 26px 28px 30px; display: flex; flex-direction: column; gap: 6px; }
+.car-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 56px 48px; }
+.car { display: flex; flex-direction: column; }
+.car:hover { opacity: 1; }
+.car-img { display: block; }
+.car-body { padding-top: 14px; display: flex; flex-direction: column; gap: 4px; }
 .car-tag { font-size: 12px; font-weight: 600; color: var(--gold); }
 .car-name { font-size: 22px; font-weight: 600; letter-spacing: -.02em; }
 .car-specs { font-size: 15px; color: var(--muted); }
-.car-price { margin-top: 18px; display: flex; justify-content: space-between; align-items: baseline; }
+.car-price { margin-top: 8px; display: flex; justify-content: space-between; align-items: baseline; }
 .car-price strong { font-size: 17px; font-weight: 500; font-variant-numeric: tabular-nums; }
 .car-price span { font-size: 15px; color: var(--muted); }
 
 /* ---------- Auto mit gedrehter Ansicht (Wand, Karten, Detailansicht) ---------- */
 .car-fig { position: relative; display: block; width: 100%; aspect-ratio: 1120 / 600; }
-.car-fig img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; transition: opacity .16s ease, scale .3s var(--ease-out); }
-.car-fig .car-side { opacity: 0; scale: .8 1; }
-.is-turned .car-fig .car-front { opacity: 0; scale: .8 1; }
-.is-turned .car-fig .car-side { opacity: 1; scale: 1 1; }
+.car-fig img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+/* Drehen: schräge Ansicht blendet kurz aus, dann rollt das Auto seitlich ins Bild und kommt zum Stehen */
+.car-fig .car-front { transition: opacity .28s ease .1s; }
+.car-fig .car-side { opacity: 0; translate: 13% 0; transition: opacity .14s ease, translate 0s linear .16s; }
+.is-turned .car-fig .car-front { opacity: 0; transition: opacity .13s ease; }
+.is-turned .car-fig .car-side { opacity: 1; translate: 0 0; transition: opacity .18s ease .05s, translate .95s cubic-bezier(.16, 1, .3, 1) .05s; }
 
 /* ---------- Fahrzeug-Wand ---------- */
 .hero-stack { position: relative; }
@@ -361,17 +357,14 @@ body.intro-done .hero-scroll { animation: fadeIn 1s 1s ease forwards; }
 .wall-row { overflow: hidden; overflow: clip; touch-action: pan-y; }
 .wall-track { display: flex; width: max-content; will-change: transform; }
 .wall-car {
-  flex: none; width: calc(100vw / var(--cols)); padding: 26px 1.7vw; border: 0; background: none; color: inherit; font: inherit;
+  flex: none; width: calc(100vw / var(--cols)); padding: 16px 1.7vw 14px; border: 0; background: none; color: inherit; font: inherit;
   cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
 }
 .wall-car:focus-visible { outline: 1.5px solid var(--ink); outline-offset: -10px; }
-.wall-name { display: none; }
+.wall-name { display: flex; flex-direction: column; gap: 1px; margin-top: 6px; font-size: 13px; line-height: 1.4; opacity: 0; translate: 0 -4px; transition: opacity .2s ease, translate .3s ease; }
+.wall-name span { color: #5C5851; font-variant-numeric: tabular-nums; }
+.is-turned .wall-name { opacity: 1; translate: 0 0; transition-delay: .14s; }
 .is-dragging, .is-dragging .wall-car { cursor: grabbing; }
-.wall-tag {
-  position: absolute; z-index: 2; margin: 0; min-width: 190px; padding: 10px 14px; pointer-events: none;
-  display: flex; flex-direction: column; gap: 2px; background: #F6F5F2; font-size: 13px; line-height: 1.35; letter-spacing: .02em; text-transform: uppercase;
-}
-.wall-tag[hidden] { display: none; }
 .wall-foot { padding: 28px 32px 40px; font-size: 11px; color: #5C5851; }
 .wall-foot a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 1023px) { .wall { --cols: 3; } }
@@ -382,7 +375,7 @@ body.intro-done .hero-scroll { animation: fadeIn 1s 1s ease forwards; }
   .wall-foot { padding: 20px 20px 32px; }
 }
 @media (hover: none), (max-width: 700px) {
-  .wall-name { display: block; margin-top: 8px; font-size: 12px; letter-spacing: .01em; }
+  .wall-name { opacity: 1; translate: 0 0; font-size: 12px; }
 }
 
 /* ---------- Detailansicht: Auto groß, Info-Spalte von rechts ---------- */
@@ -439,9 +432,9 @@ body.intro-done .hero-scroll { animation: fadeIn 1s 1s ease forwards; }
 }
 
 /* ---------- Kacheln ---------- */
-.tiles { padding: 12px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 12px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); }
 .tile {
-  border-radius: var(--radius-l); min-height: 620px; padding: 64px 32px 0;
+  min-height: 620px; padding: 64px 32px 0;
   display: flex; flex-direction: column; align-items: center; text-align: center; overflow: hidden;
   background: var(--bg-alt);
 }
@@ -450,8 +443,8 @@ body.intro-done .hero-scroll { animation: fadeIn 1s 1s ease forwards; }
 .tile p { margin-top: 14px; font-size: 19px; color: var(--muted); max-width: 400px; }
 .tile.dark p { color: rgba(255,255,255,.7); }
 .tile-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 28px; margin-top: 22px; }
-.tile-img { margin-top: auto; width: 100%; max-width: 520px; height: 260px; border-radius: 20px 20px 0 0; background: var(--bg-tile); display: flex; align-items: center; justify-content: center; color: var(--soft); font-size: 13px; }
-.tile.dark .tile-img { background: var(--dark-2); }
+.tile-img { flex: 1; align-self: stretch; margin: 48px -32px 0; min-height: 420px; position: relative; }
+.tile-img img, .visit-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 
 /* ---------- Warum Voigt ---------- */
 .features { margin-top: 72px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 48px 32px; text-align: center; }
@@ -461,10 +454,10 @@ body.intro-done .hero-scroll { animation: fadeIn 1s 1s ease forwards; }
 .feature span { font-size: 15px; color: var(--muted); max-width: 220px; }
 
 /* ---------- Besuch ---------- */
-.visit { padding: 0 12px 12px; }
-.visit-card { background: var(--bg-alt); border-radius: var(--radius-l); padding: 96px 32px; text-align: center; }
-.visit-img { max-width: 1040px; margin: 56px auto 0; aspect-ratio: 21 / 9; background: var(--bg-tile); border-radius: var(--radius-m); display: flex; align-items: center; justify-content: center; color: var(--soft); font-size: 13px; }
-.visit-info { max-width: 1040px; margin: 48px auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; text-align: left; }
+.visit-card { background: var(--bg-alt); padding: 96px 0; text-align: center; }
+.visit-card .h2, .visit-card .lead { padding: 0 20px; }
+.visit-img { position: relative; margin-top: 56px; aspect-ratio: 21 / 9; min-height: 280px; }
+.visit-info { max-width: 1104px; margin: 48px auto 0; padding: 0 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; text-align: left; }
 .visit-info small { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
 .visit-info address { font-style: normal; }
 
@@ -520,8 +513,9 @@ body.intro-done .hero-scroll { animation: fadeIn 1s 1s ease forwards; }
   .statement { padding: 96px 28px; }
   .section { padding: 72px 0; }
   .tile { min-height: 0; padding-top: 48px; }
-  .tile-img { height: 180px; margin-top: 36px; }
-  .visit-card { padding: 56px 20px 32px; }
+  .tile-img { min-height: 260px; margin-top: 36px; }
+  .visit-card { padding: 56px 0 32px; }
+  .visit-info { padding: 0 20px; }
   .car-grid { grid-template-columns: 1fr; }
 }
 
@@ -547,7 +541,6 @@ body.intro-done .hero-scroll { animation: fadeIn 1s 1s ease forwards; }
   body.intro-done .hero-media { animation: none; }
   body.intro-done .hero-line .w { animation-name: fadeIn; transform: none; filter: none; }
   .reveal { transform: none; }
-  .car:hover { transform: none; }
 }
 @keyframes introFade { to { opacity: 0; visibility: hidden; } }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }

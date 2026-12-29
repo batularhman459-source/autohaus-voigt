@@ -1,5 +1,5 @@
 /* Autohaus Voigt – Fahrzeug-Wand und Detailansicht
-   Hover:  Auto dreht sich zur anderen Seite, Schild mit Name und Preis
+   Hover:  Auto rollt in der Seitenansicht ins Bild, Name und Preis erscheinen darunter
    Ziehen: jede Reihe läuft für sich endlos seitlich
    Klick:  Auto fliegt aus der Wand und wird groß, Info-Spalte fährt herein
 
@@ -40,7 +40,6 @@
   const rowsEl = document.getElementById('wall-rows');
   if (rowsEl) {
     const wall = rowsEl.closest('.wall');
-    const tag = document.getElementById('wall-tag');
     /* Jedes Auto einmal; nur die letzte Reihe wird bei Bedarf von vorne aufgefüllt */
     const size = window.innerWidth <= 700 ? 4 : 5;
     const ORDER = [];
@@ -59,7 +58,9 @@
           btn.dataset.id = v.id; btn.dataset.pos = i;
           if (copy) { btn.tabIndex = -1; btn.setAttribute('aria-hidden', 'true'); }
           else btn.setAttribute('aria-label', v.name + ', ' + v.price + ', ansehen');
-          btn.append(carFigure(v), el('span', 'wall-name', v.name));
+          const label = el('span', 'wall-name', v.name);
+          label.append(el('span', '', v.price));
+          btn.append(carFigure(v), label);
           track.append(btn);
         });
       }
@@ -82,15 +83,7 @@
       if (hovered === btn) return;
       if (hovered) hovered.classList.remove('is-turned');
       hovered = btn;
-      if (tag) tag.hidden = !btn;
-      if (!btn) return;
-      btn.classList.add('is-turned');
-      const v = VEHICLES.find((x) => x.id === btn.dataset.id);
-      tag.children[0].textContent = v.name; tag.children[1].textContent = v.price;
-      const c = btn.getBoundingClientRect(), w = wall.getBoundingClientRect();
-      const x = c.left - w.left + c.width * 0.5;
-      tag.style.left = Math.min(x, w.width - tag.offsetWidth - 12) + 'px';
-      tag.style.top = (c.top - w.top + c.height * 0.82) + 'px';
+      if (btn) btn.classList.add('is-turned');
     }
     /* Nach Bewegung prüfen, welches Auto jetzt unter der Maus liegt */
     function rehover() {
