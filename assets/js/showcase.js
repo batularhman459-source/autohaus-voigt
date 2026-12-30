@@ -1,7 +1,7 @@
 /* Autohaus Voigt – Fahrzeug-Wand und Detailansicht
-   Hover:  Auto rollt in der Seitenansicht ins Bild, Name und Preis erscheinen darunter
+   Hover:  sofortiger Wechsel auf die Seitenansicht, Name und Preis darunter
    Ziehen: jede Reihe läuft für sich endlos seitlich
-   Klick:  Auto fliegt aus der Wand und wird groß, Info-Spalte fährt herein
+   Klick:  Auto vergrößert sich aus der Wand heraus, Info-Spalte daneben
 
    Fahrzeuge und Bildnamen: assets/js/cars.js */
 (function () {
@@ -256,7 +256,7 @@
     panel.scrollTop = 0;
   }
 
-  const EASE = 'cubic-bezier(.22, 1, .36, 1)';
+  const EASE = 'cubic-bezier(.4, 0, .1, 1)';
   const sourceFig = () => state && state.source && state.source.querySelector('.car-fig');
   /* Lage des Autos in der Wand, umgerechnet auf die große Darstellung */
   function flight() {
@@ -277,7 +277,7 @@
     const start = reduced ? null : flight();
     if (start) {
       sourceFig().style.visibility = 'hidden';
-      figure.animate([{ transform: start }, { transform: 'none' }], { duration: 750, easing: EASE });
+      figure.animate([{ transform: start }, { transform: 'none' }], { duration: 420, easing: EASE });
     }
     void view.offsetWidth;
     view.classList.add('is-open');
@@ -301,7 +301,7 @@
     view.classList.remove('is-open');
     if (reduced) { finish(done); return; }
     const end = done ? null : flight();
-    if (end) figure.animate([{ transform: 'none' }, { transform: end }], { duration: 520, easing: EASE, fill: 'forwards' })
+    if (end) figure.animate([{ transform: 'none' }, { transform: end }], { duration: 360, easing: EASE, fill: 'forwards' })
       .finished.then((a) => { finish(done); a.cancel(); });
     else setTimeout(() => finish(done), 320);
   }
@@ -316,7 +316,6 @@
     state.source = null;
     state.index = (state.index + dir + VEHICLES.length) % VEHICLES.length;
     fill(state.index, false);
-    if (!reduced) figure.animate([{ transform: 'translateX(' + dir * 14 + '%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 480, easing: EASE });
   }
 
   view.addEventListener('click', (e) => {

@@ -9,7 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:ital,wght@0,400;0,500;1,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261229a">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261230a">
+  <script>try { if (sessionStorage.getItem('intro')) document.documentElement.classList.add('no-intro'); } catch (e) {}</script>
 </head>
 <body class="is-intro">
 
@@ -218,7 +219,7 @@
   <!-- ============ NAVIGATION ============ -->
   <header class="nav">
     <div class="nav-inner">
-      <a href="index.html" class="brand" data-replay-intro aria-label="Autohaus Voigt – Startseite">
+      <a href="index.html" class="brand" aria-label="Autohaus Voigt – Startseite">
         <img src="assets/img/logo-pferd.svg" alt="">
         <span>VOIGT</span>
       </a>
@@ -286,17 +287,16 @@
           <!-- Hero-Video: Querformat (PC) und Hochformat (Handy).
                assets/js/main.js lädt nur die passende Datei. -->
           <video class="hero-bg" autoplay muted loop playsinline preload="auto"
-            data-src-desktop="assets/video/hero-desktop.mp4?v=20261229a" data-poster-desktop="assets/img/hero-poster-desktop.jpg?v=20261229a"
-            data-src-mobile="assets/video/hero-mobile.mp4?v=20261229a" data-poster-mobile="assets/img/hero-poster-mobile.jpg?v=20261229a"></video>
+            data-src-desktop="assets/video/hero-desktop.mp4?v=20261230a" data-poster-desktop="assets/img/hero-poster-desktop.jpg?v=20261230a"
+            data-src-mobile="assets/video/hero-mobile.mp4?v=20261230a" data-poster-mobile="assets/img/hero-poster-mobile.jpg?v=20261230a"></video>
         </div>
         <div class="hero-noise" aria-hidden="true"></div>
         <div class="hero-shade" aria-hidden="true"></div>
 
 
         <div class="hero-content">
-          <h1 class="hero-line"><span class="w">Fahrzeuge</span> <span class="w">mit</span> <span class="w">Charakter.</span></h1>
+          <h1 class="hero-line">Fahrzeuge mit Charakter.</h1>
         </div>
-        <a href="#bestand" class="hero-scroll" aria-label="Nach unten scrollen"><span></span></a>
       </div>
     </section>
 
@@ -319,7 +319,7 @@
 
     <!-- ============ VERKAUFEN / FINANZIEREN ============ -->
     <section class="tiles" aria-label="Verkaufen und Finanzieren">
-      <div class="tile reveal" id="verkaufen">
+      <div class="tile" id="verkaufen">
         <h2>Verkaufen.<br>Ganz einfach.</h2>
         <p>Fahrzeugdaten schicken, faires Angebot erhalten – auch als Inzahlungnahme.</p>
         <div class="tile-actions">
@@ -329,7 +329,7 @@
         </div>
         <div class="tile-img"><img src="assets/img/verkaufen.webp" alt="Blauer BMW M240i im Studio von Autohaus Voigt" width="1600" height="1200" loading="lazy" decoding="async"></div>
       </div>
-      <div class="tile dark reveal" id="finanzieren">
+      <div class="tile dark" id="finanzieren">
         <h2>Finanzieren.<br>Ganz entspannt.</h2>
         <p>Monatsrate statt Komplettpreis. Laufzeit und Anzahlung nach Ihrem Wunsch.</p>
         <div class="tile-actions">
@@ -344,8 +344,8 @@
     <!-- ============ WARUM VOIGT ============ -->
     <section class="section" id="service" aria-labelledby="h-service">
       <div class="container-s" style="text-align: center">
-        <h2 id="h-service" class="h2 reveal">Warum Voigt.</h2>
-        <div class="features reveal">
+        <h2 id="h-service" class="h2">Warum Voigt.</h2>
+        <div class="features">
           <div class="feature">
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
             <strong>Geprüft</strong><span>Jedes Fahrzeug technisch durchgesehen, mit Historie.</span>
@@ -369,7 +369,7 @@
     <!-- ============ BESUCH ============ -->
     <section class="visit" id="besuch" aria-labelledby="h-besuch">
       <div class="visit-card">
-        <h2 id="h-besuch" class="h2 reveal">Kommen Sie vorbei.</h2>
+        <h2 id="h-besuch" class="h2">Kommen Sie vorbei.</h2>
         <p class="lead">Probefahrt, Beratung oder einfach mal schauen.</p>
         <div class="visit-img"><img src="assets/img/halle.webp" alt="Fahrzeughalle von Autohaus Voigt mit Sportwagen" width="1600" height="900" loading="lazy" decoding="async"></div>
         <div class="visit-info">
@@ -393,13 +393,13 @@
   </main>
 
   <footer class="site-footer" id="footer">
-    <div class="f-top f-stagger">
+    <div class="f-top">
       <div class="f-brand">
         <a href="index.html" class="brand" aria-label="Autohaus Voigt – Startseite"><img src="assets/img/logo-pferd.svg" alt=""><span>VOIGT</span></a>
         <address>Autohaus Voigt<br>Erlenbacherstr. 4<br>42477 Radevormwald</address>
         <a href="tel:+4921956836833">02195 6836833</a>
       </div>
-      <div class="f-cols f-stagger">
+      <div class="f-cols">
         <div class="f-col"><p>Fahrzeuge</p><ul>
           <li><a href="fahrzeuge.html">Bestand</a></li>
           <li><a href="fahrzeuge.html?filter=volkswagen">Volkswagen</a></li>
@@ -420,7 +420,7 @@
           <li><a href="https://home.mobile.de/AUTOHAUSVOIGTGMBH" target="_blank" rel="noopener">mobile.de</a></li></ul></div>
       </div>
     </div>
-    <p class="f-word fx" aria-hidden="true">VOIGT</p>
+    <p class="f-word" aria-hidden="true">VOIGT</p>
     <div class="f-bottom">
       <span>© 2026 Autohaus Voigt · Alle Rechte vorbehalten.</span>
       <span>Radevormwald · Bergisches Land</span>
@@ -433,8 +433,8 @@
     <a href="#besuch" class="primary">Probefahrt</a>
   </nav>
 
-  <script src="assets/js/cars.js?v=20261229a"></script>
-  <script src="assets/js/main.js?v=20261229a"></script>
-  <script src="assets/js/showcase.js?v=20261229a"></script>
+  <script src="assets/js/cars.js?v=20261230a"></script>
+  <script src="assets/js/main.js?v=20261230a"></script>
+  <script src="assets/js/showcase.js?v=20261230a"></script>
 </body>
 </html>

@@ -3,46 +3,22 @@
   const body = document.body;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- Intro (nur Startseite) ---------- */
+  /* ---------- Intro (nur Startseite, einmal pro Besuch) ---------- */
   const intro = document.querySelector('.intro');
   function finishIntro() {
     body.classList.remove('is-intro');
-    body.classList.add('intro-done');
     if (intro) intro.hidden = true;
   }
-  function playIntro() {
-    if (!intro) { finishIntro(); return; }
-    body.classList.remove('intro-done');
-    body.classList.add('is-intro');
-    intro.hidden = false;
-    intro.classList.remove('play');
-    void intro.offsetWidth;            // Animation neu starten
-    intro.classList.add('play');
-    window.scrollTo(0, 0);
-    clearTimeout(playIntro.t); clearTimeout(playIntro.h);
-    // Hero startet, sobald der Vorhang hochfährt; Intro danach entfernen
-    playIntro.h = setTimeout(() => { body.classList.remove('is-intro'); body.classList.add('intro-done'); }, 1900);
-    playIntro.t = setTimeout(finishIntro, 2750);
-  }
   if (intro) {
-    const startHash = window.location.hash;
-    // Bei direktem Sprung über Suche/Anker Intro überspringen, damit das Ziel sofort sichtbar ist
-    if (startHash && startHash !== '#top' && document.querySelector(startHash)) {
-      finishIntro();
-    } else {
-      // Alle Linien des Pferds zeichnen sich gleichzeitig, leicht versetzt
-      const paths = intro.querySelectorAll('.intro-horse path');
-      paths.forEach((p) => {
-        p.setAttribute('pathLength', '1');
-        p.style.animationDelay = (Math.random() * 0.3).toFixed(2) + 's';
-      });
-      playIntro();
+    let seen = false;
+    try { seen = !!sessionStorage.getItem('intro'); sessionStorage.setItem('intro', '1'); } catch (_) { /* Speicher gesperrt */ }
+    const hash = window.location.hash;
+    if (seen || (hash && hash !== '#top')) finishIntro();
+    else {
+      intro.querySelectorAll('.intro-horse path').forEach((p) => p.setAttribute('pathLength', '1'));
+      intro.classList.add('play');
+      setTimeout(finishIntro, 2000);
     }
-    // Klick aufs Logo spielt das Intro erneut ab
-    document.querySelectorAll('[data-replay-intro]').forEach((el) =>
-      el.addEventListener('click', (e) => { e.preventDefault(); playIntro(); }));
-  } else {
-    finishIntro();
   }
 
   /* ---------- Mobiles Menü ---------- */
@@ -62,31 +38,6 @@
     }));
   }
 
-  /* ---------- Scroll-Reveal ---------- */
-  const reveals = document.querySelectorAll('.reveal, .f-stagger, .f-word.fx');
-  // Footer-Spalten nacheinander einblenden
-  document.querySelectorAll('.f-stagger').forEach((g) =>
-    Array.from(g.children).forEach((c, i) => { c.style.transitionDelay = (0.05 + i * 0.1).toFixed(2) + 's'; }));
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
-      });
-    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
-    reveals.forEach((el) => io.observe(el));
-  } else {
-    reveals.forEach((el) => el.classList.add('in'));
-  }
-
-  /* ---------- Statement: Wörter färben sich beim Scrollen ein ---------- */
-  const statement = document.querySelector('.statement p');
-  let words = [];
-  if (statement) {
-    const text = statement.textContent.trim();
-    statement.innerHTML = text.split(/\s+/).map((w) => '<span class="word">' + w + '</span>').join(' ');
-    words = Array.from(statement.querySelectorAll('.word'));
-  }
-
   /* ---------- Hero-Video: Querformat (PC) oder Hochformat (Handy) ---------- */
   const heroVideo = document.querySelector('.hero-bg');
   if (heroVideo) {
@@ -102,26 +53,12 @@
     portrait.addEventListener('change', pickVideo);
   }
 
-  /* ---------- Hero schrumpft beim Scrollen, Quickbar erscheint ---------- */
-  const hero = document.querySelector('.hero-frame');
+  /* ---------- Navigation und Aktionsleiste beim Scrollen ---------- */
   const nav = document.querySelector('.nav');
   const quickbar = document.querySelector('.quickbar');
   let ticking = false;
   function onScroll() {
     const vh = window.innerHeight;
-    if (hero && !reduced) {
-      const h = hero.offsetHeight;
-      const p = Math.min(Math.max(window.scrollY / h, 0), 1);
-      const hc = hero.querySelector('.hero-content');
-      if (hc) { hc.style.transform = 'translateY(' + (-p * h * 0.15).toFixed(1) + 'px)'; hc.style.opacity = (1 - p * 1.2).toFixed(3); }
-    }
-    if (words.length) {
-      const r = statement.getBoundingClientRect();
-      // 0 wenn der Satz unten reinkommt, 1 wenn er in der oberen Hälfte ist
-      const prog = Math.min(Math.max((vh * 0.85 - r.top) / (vh * 0.5), 0), 1);
-      const on = Math.round(prog * words.length);
-      words.forEach((w, i) => w.classList.toggle('on', i < on));
-    }
     if (nav) nav.classList.toggle('solid', window.scrollY > 40 || (menu && menu.classList.contains('open')));
     // Video pausieren, sobald die Fahrzeug-Wand es verdeckt
     if (heroVideo) {
@@ -183,10 +120,6 @@
   /* ---------- Sprung & kurzes Hervorheben ---------- */
   function revealAndHighlight(el) {
     if (!el) return;
-    el.classList.add('in');
-    el.querySelectorAll('.reveal, .f-stagger, .f-word.fx').forEach((r) => r.classList.add('in'));
-    const parentReveal = el.closest('.reveal');
-    if (parentReveal) parentReveal.classList.add('in');
     el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: el.classList.contains('car') || el.classList.contains('tile') ? 'center' : 'start' });
     el.classList.remove('search-target-highlight');
     void el.offsetWidth;
