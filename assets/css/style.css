@@ -312,9 +312,15 @@ section[id], .tile[id], .car[id], footer[id] { scroll-margin-top: 88px; }
 /* ---------- Auto mit gedrehter Ansicht (Wand, Karten, Detailansicht) ---------- */
 .car-fig { position: relative; display: block; width: 100%; aspect-ratio: 1120 / 600; }
 .car-fig img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
-/* Harter Bildwechsel, bewusst ohne Übergang */
-.car-fig .car-side, .is-turned .car-fig .car-front { visibility: hidden; }
-.is-turned .car-fig .car-side { visibility: visible; }
+/* Hover: dasselbe Bild kommt weich näher, die Räder bleiben auf dem Boden */
+.wall-car .car-fig, .car .car-fig { transform-origin: 50% 93%; transition: transform .6s cubic-bezier(.25, .1, .25, 1); will-change: transform; }
+.wall-car.is-active .car-fig { transform: scale(1.07); }
+@media (hover: hover) { .car:hover .car-fig { transform: scale(1.05); } }
+/* „Drehen“ in der Detailansicht: erst ausblenden, dann einblenden */
+.car-fig .car-front { transition: opacity .2s linear .15s; }
+.car-fig .car-side { opacity: 0; transition: opacity .15s linear; }
+.is-turned .car-fig .car-front { opacity: 0; transition: opacity .15s linear; }
+.is-turned .car-fig .car-side { opacity: 1; transition: opacity .2s linear .15s; }
 
 /* ---------- Fahrzeug-Wand ---------- */
 .hero-stack { position: relative; }
@@ -335,9 +341,9 @@ section[id], .tile[id], .car[id], footer[id] { scroll-margin-top: 88px; }
   cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
 }
 .wall-car:focus-visible { outline: 1.5px solid var(--ink); outline-offset: -10px; }
-.wall-name { display: flex; flex-direction: column; gap: 1px; margin-top: 6px; font-size: 13px; line-height: 1.4; visibility: hidden; }
+.wall-name { display: flex; flex-direction: column; gap: 1px; margin-top: 6px; font-size: 13px; line-height: 1.4; opacity: 0; transition: opacity .35s ease; }
 .wall-name span { color: #5C5851; font-variant-numeric: tabular-nums; }
-.is-turned .wall-name { visibility: visible; }
+.is-active .wall-name { opacity: 1; }
 .is-dragging, .is-dragging .wall-car { cursor: grabbing; }
 .wall-foot { padding: 28px 32px 40px; font-size: 11px; color: #5C5851; }
 .wall-foot a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
@@ -349,7 +355,7 @@ section[id], .tile[id], .car[id], footer[id] { scroll-margin-top: 88px; }
   .wall-foot { padding: 20px 20px 32px; }
 }
 @media (hover: none), (max-width: 700px) {
-  .wall-name { visibility: visible; font-size: 12px; }
+  .wall-name { opacity: 1; font-size: 12px; }
 }
 
 /* ---------- Detailansicht: Auto groß, Info-Spalte von rechts ---------- */
@@ -504,5 +510,5 @@ section[id], .tile[id], .car[id], footer[id] { scroll-margin-top: 88px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .intro.play .intro-horse path { animation-duration: .01s; }
-  .pv-panel { transition: none; }
+  .pv-panel, .wall-car .car-fig, .car .car-fig { transition: none; }
 }

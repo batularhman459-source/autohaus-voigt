@@ -1,5 +1,5 @@
 /* Autohaus Voigt – Fahrzeug-Wand und Detailansicht
-   Hover:  sofortiger Wechsel auf die Seitenansicht, Name und Preis darunter
+   Hover:  Auto kommt weich näher, Name und Preis blenden darunter ein
    Ziehen: jede Reihe läuft für sich endlos seitlich
    Klick:  Auto vergrößert sich aus der Wand heraus, Info-Spalte daneben
 
@@ -23,16 +23,17 @@
     return n;
   };
 
-  /* Zwei Bilder übereinander: normal und gedreht */
   function carImage(src, cls, alt) {
     const img = el('img', cls);
     img.src = src; img.alt = alt || ''; img.width = 1120; img.height = 600;
     img.draggable = false; img.decoding = 'async';
     return img;
   }
-  function carFigure(v) {
+  /* In der Detailansicht liegt die Seitenansicht mit darunter (Knopf „Drehen“) */
+  function carFigure(v, withSide) {
     const fig = el('span', 'car-fig');
-    fig.append(carImage(v.image, 'car-front'), carImage(v.side, 'car-side'));
+    fig.append(carImage(v.image, 'car-front'));
+    if (withSide) fig.append(carImage(v.side, 'car-side'));
     return fig;
   }
 
@@ -81,9 +82,9 @@
 
     function setHover(btn) {
       if (hovered === btn) return;
-      if (hovered) hovered.classList.remove('is-turned');
+      if (hovered) hovered.classList.remove('is-active');
       hovered = btn;
-      if (btn) btn.classList.add('is-turned');
+      if (btn) btn.classList.add('is-active');
     }
     /* Nach Bewegung prüfen, welches Auto jetzt unter der Maus liegt */
     function rehover() {
@@ -142,9 +143,8 @@
     rowsEl.addEventListener('click', (e) => {
       const btn = e.target.closest('.wall-car');
       if (!btn || (dragged && e.detail)) return;
-      const turned = btn.classList.contains('is-turned');
       setHover(null);
-      openDetail(btn.dataset.id, btn, turned);
+      openDetail(btn.dataset.id, btn);
     });
     /* Trackpad: seitliches Wischen bewegt die Reihe */
     let wheelTimer;
@@ -183,9 +183,7 @@
     if (!v || !box) return;
     box.replaceChildren(carFigure(v));
     box.querySelector('.car-front').alt = v.alt;
-    card.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') card.classList.add('is-turned'); });
-    card.addEventListener('pointerleave', () => card.classList.remove('is-turned'));
-    card.addEventListener('click', (e) => { e.preventDefault(); openDetail(v.id, card, card.classList.contains('is-turned')); });
+    card.addEventListener('click', (e) => { e.preventDefault(); openDetail(v.id, card); });
   });
 
   /* --------------------------------------------------------- 3. DETAILANSICHT */
@@ -233,7 +231,7 @@
     view.querySelectorAll('[data-pv="photo"]').forEach((b) => b.setAttribute('aria-pressed', String(!!src && b.dataset.src === src)));
   }
 
-  function fill(index, turned) {
+  function fill(index) {
     const v = VEHICLES[index];
     view.querySelectorAll('[data-f]').forEach((n) => { n.textContent = v[n.dataset.f]; });
     $('[data-specs]').replaceChildren(...[['Erstzulassung', v.first], ['Kilometerstand', v.km], ['Leistung', v.power], ['Hubraum', v.engine], ['Kraftstoff', v.fuel],
@@ -250,9 +248,9 @@
     }));
     showPhoto(null);
     view.querySelectorAll('details').forEach((d, i) => { d.open = i === 0; });
-    figure.replaceChildren(carFigure(v));
+    figure.replaceChildren(carFigure(v, true));
     figure.querySelector('.car-front').alt = v.alt;
-    figure.classList.toggle('is-turned', turned);
+    figure.classList.remove('is-turned');
     panel.scrollTop = 0;
   }
 
@@ -267,10 +265,10 @@
   }
   const behind = () => [...document.body.children].filter((n) => n !== view && n.tagName !== 'SCRIPT');
 
-  function openDetail(id, source, turned) {
+  function openDetail(id, source) {
     if (state) return;
     state = { index: Math.max(0, VEHICLES.findIndex((v) => v.id === id)), source, closing: false };
-    fill(state.index, !!turned);
+    fill(state.index);
     view.hidden = false;
     document.documentElement.classList.add('pv-lock');
     behind().forEach((n) => { n.inert = true; });
@@ -315,7 +313,7 @@
     const f = sourceFig(); if (f) f.style.visibility = '';
     state.source = null;
     state.index = (state.index + dir + VEHICLES.length) % VEHICLES.length;
-    fill(state.index, false);
+    fill(state.index);
   }
 
   view.addEventListener('click', (e) => {

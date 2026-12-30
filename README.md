@@ -35,7 +35,7 @@ fahrzeuge.html        Fahrzeugbestand mit Filter
 assets/css/style.css  Alle Styles (Farben als CSS-Variablen in :root)
 assets/js/main.js     Intro, Menü, Filter, Website-Suche
 assets/js/cars.js     Fahrzeugbestand: Name, Preis, Daten (hier pflegen)
-assets/js/showcase.js Fahrzeug-Wand (Seitenansicht beim Hover, Reihen ziehen) und Detailansicht
+assets/js/showcase.js Fahrzeug-Wand (Hover, Reihen ziehen) und Detailansicht
 assets/img/cars/      Pro Auto ein Ordner: front.webp, side.webp (freigestellt), 1–8.webp (Fotos)
 assets/img/           Logo (Vektor-Pferd + Original), Fotos für Verkaufen, Finanzieren, Halle
 assets/video/         hero-desktop.mp4 (BMW, quer), hero-mobile.mp4 (M4/M3, hochkant)
