@@ -316,11 +316,6 @@ section[id], .tile[id], .car[id], footer[id] { scroll-margin-top: 88px; }
 .wall-car .car-fig, .car .car-fig { transform-origin: 50% 93%; transition: transform .6s cubic-bezier(.25, .1, .25, 1); will-change: transform; }
 .wall-car.is-active .car-fig { transform: scale(1.07); }
 @media (hover: hover) { .car:hover .car-fig { transform: scale(1.05); } }
-/* „Drehen“ in der Detailansicht: erst ausblenden, dann einblenden */
-.car-fig .car-front { transition: opacity .2s linear .15s; }
-.car-fig .car-side { opacity: 0; transition: opacity .15s linear; }
-.is-turned .car-fig .car-front { opacity: 0; transition: opacity .15s linear; }
-.is-turned .car-fig .car-side { opacity: 1; transition: opacity .2s linear .15s; }
 
 /* ---------- Fahrzeug-Wand ---------- */
 .hero-stack { position: relative; }
@@ -360,21 +355,20 @@ section[id], .tile[id], .car[id], footer[id] { scroll-margin-top: 88px; }
 
 /* ---------- Detailansicht: Auto groß, Info-Spalte von rechts ---------- */
 .pv-lock, .pv-lock body { overflow: hidden; }
-.pv { position: fixed; inset: 0; z-index: 90; display: grid; grid-template-columns: minmax(0, 1fr) clamp(340px, 33vw, 480px); color: var(--ink); overflow: hidden; }
+.pv { position: fixed; inset: 0; z-index: 90; display: grid; grid-template-columns: minmax(0, 1fr) clamp(340px, 33vw, 480px); background: #E4E1DA; color: var(--ink); overflow: hidden; opacity: 0; transition: opacity .18s linear; }
+.pv.is-open { opacity: 1; }
 .pv[hidden] { display: none; }
-.pv::before { content: ""; position: absolute; inset: 0; background: #E4E1DA; opacity: 0; transition: opacity .25s linear; }
-.pv.is-open::before { opacity: 1; }
-.pv-stage { position: relative; display: flex; align-items: center; justify-content: center; min-width: 0; }
-.pv-figure { width: min(86%, 1120px); transform-origin: 0 0; will-change: transform; }
-.pv-tools { position: absolute; left: 0; right: 0; bottom: 28px; display: flex; justify-content: center; gap: 4px; opacity: 0; transition: opacity .2s linear; }
-.pv.is-open .pv-tools { opacity: 1; }
+.pv-stage { position: relative; min-width: 0; min-height: 0; }
+.pv-gallery { height: 100%; overflow-y: auto; overscroll-behavior: contain; }
+.pv-gallery:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+.pv-gallery img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.pv-gallery img + img { margin-top: 4px; }
+.pv-count { display: none; }
 .pv button { min-width: 44px; min-height: 44px; padding: 0 12px; border: 0; background: none; color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
 .pv button:hover { text-decoration: underline; text-underline-offset: 4px; }
 .pv-panel {
   position: relative; display: flex; flex-direction: column; min-height: 0; overflow-y: auto; padding: 14px 28px 28px; background: #F6F5F2;
-  transform: translateX(100%); transition: transform .42s cubic-bezier(.4, 0, .1, 1);
 }
-.pv.is-open .pv-panel { transform: none; }
 .pv-top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; margin-bottom: 36px; }
 .pv-top p { margin: 0; }
 .pv-top p button { padding: 0; min-width: 0; }
@@ -383,14 +377,8 @@ section[id], .tile[id], .car[id], footer[id] { scroll-margin-top: 88px; }
 .pv-price { margin: 4px 0 0; font-size: 17px; color: #5C5851; }
 .pv-cta { display: flex; flex: none; align-items: center; justify-content: center; min-height: 50px; margin: 24px 0 28px; background: var(--ink); color: #F6F5F2; font-size: 14px; font-weight: 500; }
 .pv-cta:hover { opacity: .85; color: #F6F5F2; }
-.pv-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #E4E1DA; }
-.pv-photo[hidden], .pv-hint[hidden] { display: none; }
+.pv-hint[hidden] { display: none; }
 .pv-hint { margin: -16px 0 28px; padding: 12px 14px; border: 1px solid #A5401F; color: #8A3216; font-size: 14px; line-height: 1.45; }
-.pv-photos { flex: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 32px; }
-.pv .pv-photos button { min-width: 0; min-height: 0; padding: 0; aspect-ratio: 4 / 3; overflow: hidden; background: #E4E1DA; }
-.pv-photos img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity .2s; }
-.pv-photos button:hover img { opacity: .8; }
-.pv-photos button[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 1px; }
 .pv-sections ul { list-style: none; margin: 0; padding: 0 0 18px 38px; font-size: 14px; line-height: 1.7; color: #3A3833; }
 .pv-sections details { border-top: 1px solid rgba(17,17,16,.16); }
 .pv-sections details:last-child { border-bottom: 1px solid rgba(17,17,16,.16); }
@@ -401,12 +389,15 @@ section[id], .tile[id], .car[id], footer[id] { scroll-margin-top: 88px; }
 .pv-sections dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; }
 .pv-sections dt { color: #5C5851; }
 .pv-sections dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
-.pv-notes { list-style: none; margin: auto 0 0; padding: 32px 0 0 38px; font-size: 13px; line-height: 1.6; }
+.pv-nav { display: flex; justify-content: space-between; margin: auto -12px 0; padding-top: 28px; }
 @media (max-width: 820px) {
-  .pv { grid-template-columns: 1fr; grid-template-rows: minmax(230px, 38svh) minmax(0, 1fr); }
-  .pv-figure { width: 88%; margin-bottom: 26px; }
-  .pv-tools { bottom: 4px; }
-  .pv-panel { padding: 8px 20px 28px; transform: translateY(100%); }
+  .pv { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
+  .pv-gallery { display: flex; height: auto; overflow: auto hidden; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .pv-gallery::-webkit-scrollbar { display: none; }
+  .pv-gallery img { flex: none; scroll-snap-align: start; scroll-snap-stop: always; }
+  .pv-gallery img + img { margin-top: 0; }
+  .pv-count { display: block; position: absolute; right: 14px; bottom: 10px; margin: 0; color: #fff; font-size: 13px; font-variant-numeric: tabular-nums; font-weight: 500; text-shadow: 0 0 2px rgba(0,0,0,.9), 0 0 10px rgba(0,0,0,.9); }
+  .pv-panel { padding: 8px 20px 28px; }
   .pv-top { margin-bottom: 18px; }
   .pv-cta { margin: 20px 0 24px; }
 }
@@ -510,5 +501,5 @@ section[id], .tile[id], .car[id], footer[id] { scroll-margin-top: 88px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .intro.play .intro-horse path { animation-duration: .01s; }
-  .pv-panel, .wall-car .car-fig, .car .car-fig { transition: none; }
+  .pv, .wall-car .car-fig, .car .car-fig { transition: none; }
 }

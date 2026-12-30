@@ -1,6 +1,6 @@
 /* Autohaus Voigt – Fahrzeugbestand
    Quelle: Händlerseite auf mobile.de, Seite 1 von 4, Stand 27.12.2026. Preise und Verfügbarkeit bitte aktuell halten!
-   Bilder je Fahrzeug: assets/img/cars/<id>/front.webp und side.webp (freigestellt, 1120 × 600), 1.webp – 8.webp (Fotos) */
+   Bilder je Fahrzeug: assets/img/cars/<id>/front.webp (freigestellt, 1120 × 600), 1.webp – 12.webp (Fotos, 1440 × 1080) */
 window.VOIGT_CARS = [
   {"id": "bmw-m240i-17", "brand": "BMW", "name": "BMW M240i", "type": "Coupé", "price": "34.990 €", "first": "12/2020", "km": "63.400 km", "power": "340 PS / 250 kW", "fuel": "Benzin", "gear": "Automatik", "engine": "2.998 cm³", "hu": "04/2028", "color": "Blau", "norm": "Euro6", "equipment": ["Facelift (LCI)", "Navigation Professional", "Harman-Kardon-Soundsystem", "Memory-Sitze", "Rückfahrkamera", "Apple CarPlay"]},
   {"id": "vw-golf-r-variant-01", "brand": "Volkswagen", "name": "Volkswagen Golf R Variant", "type": "Kombi", "price": "22.480 €", "first": "09/2015", "km": "69.500 km", "power": "300 PS / 221 kW", "fuel": "Benzin", "gear": "Automatik", "engine": "1.984 cm³", "hu": "02/2027", "color": "Schwarz", "norm": "Euro6", "equipment": ["Unfallfrei", "Allradantrieb 4Motion", "Rückfahrkamera", "Adaptives Fahrwerk (DCC)", "Panoramadach", "Business-Paket"]},

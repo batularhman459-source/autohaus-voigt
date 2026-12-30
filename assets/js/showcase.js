@@ -1,7 +1,7 @@
 /* Autohaus Voigt – Fahrzeug-Wand und Detailansicht
    Hover:  Auto kommt weich näher, Name und Preis blenden darunter ein
    Ziehen: jede Reihe läuft für sich endlos seitlich
-   Klick:  Auto vergrößert sich aus der Wand heraus, Info-Spalte daneben
+   Klick:  Detailansicht mit den Originalfotos, Info-Spalte daneben
 
    Fahrzeuge und Bildnamen: assets/js/cars.js */
 (function () {
@@ -10,8 +10,7 @@
   const VEHICLES = (window.VOIGT_CARS || []).map((c) => ({
     ...c,
     image: 'assets/img/cars/' + c.id + '/front.webp',
-    side: 'assets/img/cars/' + c.id + '/side.webp',
-    photos: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => 'assets/img/cars/' + c.id + '/' + n + '.webp'),
+    photos: Array.from({ length: 12 }, (_, i) => i + 1).map((n) => 'assets/img/cars/' + c.id + '/' + n + '.webp'),
     alt: c.name + ', ' + c.color
   }));
   if (!VEHICLES.length) return;
@@ -23,19 +22,16 @@
     return n;
   };
 
-  function carImage(src, cls, alt) {
-    const img = el('img', cls);
-    img.src = src; img.alt = alt || ''; img.width = 1120; img.height = 600;
+  /* Freigestelltes Auto für Wand und Karten */
+  function carFigure(v) {
+    const fig = el('span', 'car-fig'), img = el('img');
+    img.src = v.image; img.alt = ''; img.width = 1120; img.height = 600;
     img.draggable = false; img.decoding = 'async';
-    return img;
-  }
-  /* In der Detailansicht liegt die Seitenansicht mit darunter (Knopf „Drehen“) */
-  function carFigure(v, withSide) {
-    const fig = el('span', 'car-fig');
-    fig.append(carImage(v.image, 'car-front'));
-    if (withSide) fig.append(carImage(v.side, 'car-side'));
+    fig.append(img);
     return fig;
   }
+  /* Erstes Foto beim Hover vorladen, damit die Detailansicht sofort steht */
+  const preload = (v) => { new Image().src = v.photos[0]; };
 
   /* ---------------------------------------------------------------- 1. WAND */
   const rowsEl = document.getElementById('wall-rows');
@@ -84,7 +80,9 @@
       if (hovered === btn) return;
       if (hovered) hovered.classList.remove('is-active');
       hovered = btn;
-      if (btn) btn.classList.add('is-active');
+      if (!btn) return;
+      btn.classList.add('is-active');
+      preload(VEHICLES.find((v) => v.id === btn.dataset.id));
     }
     /* Nach Bewegung prüfen, welches Auto jetzt unter der Maus liegt */
     function rehover() {
@@ -182,7 +180,8 @@
     const v = VEHICLES.find((x) => x.id === card.dataset.showcaseOpen), box = card.querySelector('.car-img');
     if (!v || !box) return;
     box.replaceChildren(carFigure(v));
-    box.querySelector('.car-front').alt = v.alt;
+    box.querySelector('img').alt = v.alt;
+    card.addEventListener('pointerenter', () => preload(v), { once: true });
     card.addEventListener('click', (e) => { e.preventDefault(); openDetail(v.id, card); });
   });
 
@@ -192,13 +191,8 @@
   view.setAttribute('role', 'dialog'); view.setAttribute('aria-modal', 'true'); view.setAttribute('aria-labelledby', 'pv-name');
   view.innerHTML = `
     <div class="pv-stage">
-      <div class="pv-figure"></div>
-      <img class="pv-photo" alt="" hidden>
-      <div class="pv-tools">
-        <button type="button" data-pv="prev" aria-label="Vorheriges Fahrzeug">←</button>
-        <button type="button" data-pv="turn">Drehen</button>
-        <button type="button" data-pv="next" aria-label="Nächstes Fahrzeug">→</button>
-      </div>
+      <div class="pv-gallery" tabindex="0" role="group" aria-label="Fotos"></div>
+      <p class="pv-count" aria-hidden="true"></p>
     </div>
     <aside class="pv-panel">
       <div class="pv-top">
@@ -209,27 +203,25 @@
       <p class="pv-price" data-f="price"></p>
       <a class="pv-cta" data-pv="cta" href="index.html#besuch">Probefahrt anfragen</a>
       <p class="pv-hint" data-hint hidden></p>
-      <div class="pv-photos" data-photos aria-label="Fotos"></div>
       <div class="pv-sections">
         <details><summary><span>I.</span>Ausstattung</summary><ul data-equipment></ul></details>
         <details><summary><span>II.</span>Technische Daten</summary><dl data-specs></dl></details>
         <details><summary><span>III.</span>Finanzierung</summary><p>Finanzierung möglich. Laufzeit und Anzahlung nach Ihrem Wunsch – wir rechnen Ihnen gern ein Angebot aus.</p></details>
         <details><summary><span>IV.</span>Garantie &amp; Zulassung</summary><p>Auf Wunsch mit Gebrauchtwagengarantie. Wir melden an – Sie fahren los. [PRÜFEN]</p></details>
       </div>
-      <ul class="pv-notes" data-notes></ul>
+      <div class="pv-nav">
+        <button type="button" data-pv="prev">← Vorheriges</button>
+        <button type="button" data-pv="next">Nächstes →</button>
+      </div>
     </aside>`;
   document.body.append(view);
   const $ = (s) => view.querySelector(s);
-  const figure = $('.pv-figure'), panel = $('.pv-panel');
+  const gallery = $('.pv-gallery'), count = $('.pv-count'), panel = $('.pv-panel');
   let state = null; /* { index, source, closing } */
 
-  /* Foto groß auf der Bühne; null zeigt wieder das freigestellte Auto */
-  function showPhoto(src) {
-    const img = $('.pv-photo');
-    if (src) { img.src = src; img.alt = 'Foto: ' + VEHICLES[state.index].name; }
-    img.hidden = !src;
-    view.querySelectorAll('[data-pv="photo"]').forEach((b) => b.setAttribute('aria-pressed', String(!!src && b.dataset.src === src)));
-  }
+  /* Auf dem Handy werden die Fotos seitlich gewischt, der Zähler läuft mit */
+  const showCount = () => { count.textContent = Math.round(gallery.scrollLeft / (gallery.clientWidth || 1)) + 1 + ' / ' + gallery.children.length; };
+  gallery.addEventListener('scroll', showCount, { passive: true });
 
   function fill(index) {
     const v = VEHICLES[index];
@@ -238,31 +230,20 @@
       ['Getriebe', v.gear], ['Karosserie', v.type], ['Farbe', v.color], ['HU bis', v.hu], ['Schadstoffklasse', v.norm], ['Fahrzeughalter', v.owners]]
       .filter(([, t]) => t).flatMap(([k, t]) => [el('dt', '', k), el('dd', '', t)]));
     $('[data-equipment]').replaceChildren(...v.equipment.map((t) => el('li', '', t)));
-    $('[data-notes]').replaceChildren(...[v.type, 'EZ ' + v.first, v.km, v.power.split(' / ')[0] + ' · ' + v.fuel].map((t) => el('li', '', t)));
     $('[data-hint]').textContent = v.hint || ''; $('[data-hint]').hidden = !v.hint;
-    $('[data-photos]').replaceChildren(...v.photos.map((src, i) => {
-      const b = el('button'), img = el('img');
-      b.type = 'button'; b.dataset.pv = 'photo'; b.dataset.src = src; b.setAttribute('aria-label', 'Foto ' + (i + 1) + ' groß zeigen');
-      img.src = src; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
-      b.append(img); return b;
+    gallery.replaceChildren(...v.photos.map((src, i) => {
+      const img = el('img');
+      img.width = 1440; img.height = 1080; img.decoding = 'async'; img.loading = i < 2 ? 'eager' : 'lazy';
+      img.alt = v.name + ', Foto ' + (i + 1) + ' von ' + v.photos.length;
+      img.src = src;
+      return img;
     }));
-    showPhoto(null);
     view.querySelectorAll('details').forEach((d, i) => { d.open = i === 0; });
-    figure.replaceChildren(carFigure(v, true));
-    figure.querySelector('.car-front').alt = v.alt;
-    figure.classList.remove('is-turned');
+    gallery.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     panel.scrollTop = 0;
+    showCount();
   }
 
-  const EASE = 'cubic-bezier(.4, 0, .1, 1)';
-  const sourceFig = () => state && state.source && state.source.querySelector('.car-fig');
-  /* Lage des Autos in der Wand, umgerechnet auf die große Darstellung */
-  function flight() {
-    const from = sourceFig(); if (!from) return null;
-    const a = from.getBoundingClientRect(), b = figure.getBoundingClientRect();
-    if (a.bottom < 0 || a.top > innerHeight || !b.width) return null;
-    return 'translate(' + (a.left - b.left) + 'px,' + (a.top - b.top) + 'px) scale(' + a.width / b.width + ')';
-  }
   const behind = () => [...document.body.children].filter((n) => n !== view && n.tagName !== 'SCRIPT');
 
   function openDetail(id, source) {
@@ -272,11 +253,6 @@
     view.hidden = false;
     document.documentElement.classList.add('pv-lock');
     behind().forEach((n) => { n.inert = true; });
-    const start = reduced ? null : flight();
-    if (start) {
-      sourceFig().style.visibility = 'hidden';
-      figure.animate([{ transform: start }, { transform: 'none' }], { duration: 420, easing: EASE });
-    }
     void view.offsetWidth;
     view.classList.add('is-open');
     $('.pv-close').focus({ preventScroll: true });
@@ -284,7 +260,6 @@
   }
 
   function finish(done) {
-    const f = sourceFig(); if (f) f.style.visibility = '';
     view.hidden = true;
     document.documentElement.classList.remove('pv-lock');
     behind().forEach((n) => { n.inert = false; });
@@ -295,13 +270,8 @@
   function closeDetail(done) {
     if (!state || state.closing) return;
     state.closing = true;
-    showPhoto(null);
     view.classList.remove('is-open');
-    if (reduced) { finish(done); return; }
-    const end = done ? null : flight();
-    if (end) figure.animate([{ transform: 'none' }, { transform: end }], { duration: 360, easing: EASE, fill: 'forwards' })
-      .finished.then((a) => { finish(done); a.cancel(); });
-    else setTimeout(() => finish(done), 320);
+    setTimeout(() => finish(done), reduced ? 0 : 180);
   }
   /* „Zurück“ (Browser oder Handy-Geste) schließt die Ansicht */
   const requestClose = () => { if (state && !state.closing) { if (history.state && history.state.pv) history.back(); else closeDetail(); } };
@@ -310,8 +280,6 @@
 
   function go(dir) {
     if (!state || state.closing) return;
-    const f = sourceFig(); if (f) f.style.visibility = '';
-    state.source = null;
     state.index = (state.index + dir + VEHICLES.length) % VEHICLES.length;
     fill(state.index);
   }
@@ -320,8 +288,6 @@
     const btn = e.target.closest('[data-pv]'); if (!btn) return;
     const act = btn.dataset.pv;
     if (act === 'close') requestClose();
-    else if (act === 'turn') { if ($('.pv-photo').hidden) figure.classList.toggle('is-turned'); else showPhoto(null); }
-    else if (act === 'photo') showPhoto(btn.getAttribute('aria-pressed') === 'true' ? null : btn.dataset.src);
     else if (act === 'prev') go(-1);
     else if (act === 'next') go(1);
     else if (act === 'cta') {
