@@ -4,7 +4,6 @@
 /* Schriften liegen lokal (SIL Open Font License), keine Anfrage an Google */
 @font-face { font-family: "Inter"; font-weight: 400 700; font-display: swap; src: url("../fonts/inter.woff2") format("woff2"); }
 @font-face { font-family: "Jost"; font-weight: 400 500; font-display: swap; src: url("../fonts/jost.woff2") format("woff2"); }
-@font-face { font-family: "Jost"; font-style: italic; font-weight: 700; font-display: swap; src: url("../fonts/jost-italic.woff2") format("woff2"); }
 
 :root {
   --ink: #121212;
@@ -104,7 +103,7 @@ body.no-hero main { padding-top: 64px; }
 .nav-inner { max-width: 1280px; margin: 0 auto; padding: 0 calc(var(--edge) - 13px) 0 var(--edge); min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .brand { display: flex; align-items: center; gap: 10px; padding: 6px 0; color: inherit; }
 .brand img { width: 44px; height: auto; }
-.nav .brand img { filter: invert(1); }
+.nav .brand img, .site-footer .brand img { filter: invert(1); }
 .brand span { font-family: var(--font-mark); font-size: 14px; font-weight: 500; letter-spacing: .42em; }
 .nav-links { display: flex; gap: 34px; font-size: var(--t-meta); letter-spacing: .1em; text-transform: uppercase; }
 .nav-links a { padding: 12px 0; color: rgba(255,255,255,.6); transition: color .25s; }
@@ -433,27 +432,22 @@ section[id], .tile[id], .car[id], footer[id] { scroll-margin-top: 88px; }
 .visit-info address { font-style: normal; }
 
 /* ---------- Footer ---------- */
-.site-footer { position: relative; overflow: hidden; background: #fff; padding: 88px var(--edge) 0; border-top: 1px solid var(--line); }
-.site-footer .f-top { max-width: 1216px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 48px; font-size: var(--t-meta); color: var(--muted); }
+.site-footer { overflow: hidden; background: var(--dark); color: #fff; padding: 0 var(--edge); }
+/* Wald und Auto als Scherenschnitt; geht unten nahtlos in die Footer-Farbe über (#121214 steht auch in der SVG) */
+.f-scene { width: calc(100% + 2 * var(--edge)); max-width: none; height: max(240px, 20.84vw); margin: 0 calc(var(--edge) * -1) -1px; object-fit: cover; object-position: 26% 100%; background: #fff; }
+.site-footer .f-top { max-width: 1216px; margin: 0 auto; padding: 40px 0 72px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 48px; font-size: var(--t-meta); color: rgba(255,255,255,.65); }
 .f-brand { display: flex; flex-direction: column; gap: 8px; max-width: 260px; }
-.f-brand .brand { margin-bottom: 8px; }
+.f-brand .brand { margin-bottom: 8px; color: #fff; }
 .f-brand address { font-style: normal; line-height: 1.6; }
 .f-cols { display: grid; grid-template-columns: repeat(4, minmax(0, auto)); gap: 40px 64px; }
-.f-col p { margin: 0 0 16px; font-weight: 600; color: var(--ink); }
+.f-col p { margin: 0 0 16px; font-weight: 600; color: #fff; }
 .f-col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
-.f-col a { color: var(--muted); transition: color .25s; }
-.f-col a:hover { color: var(--ink); opacity: 1; }
-.f-word {
-  margin: 64px 0 0; text-align: center; line-height: .82; white-space: nowrap;
-  font-family: var(--font-mark); font-style: italic; font-weight: 700; letter-spacing: .1em; margin-right: -.1em; padding-right: .04em;
-  font-size: clamp(4rem, 22vw, 20rem);
-  color: transparent; -webkit-text-stroke: 1.5px #CFCFCF;
-  transform: translateY(18%);
-}
-.f-bottom { position: relative; max-width: 1216px; margin: 0 auto; padding: 24px 0 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: var(--t-meta); color: var(--muted); border-top: 1px solid var(--line); background: #fff; }
+.f-col a { transition: color .25s; }
+.f-col a:hover { color: #fff; opacity: 1; }
+.f-bottom { max-width: 1216px; margin: 0 auto; padding: 24px 0 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: var(--t-meta); color: rgba(255,255,255,.65); border-top: 1px solid rgba(255,255,255,.14); }
 @media (max-width: 820px) {
   .f-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
-  .site-footer { padding-top: 64px; }
+  .site-footer .f-top { padding: 24px 0 56px; }
   .f-bottom { padding-bottom: 110px; }
 }
 
