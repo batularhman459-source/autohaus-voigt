@@ -201,7 +201,7 @@
       </div>
       <h2 class="pv-name" id="pv-name" data-f="name"></h2>
       <p class="pv-price" data-f="price"></p>
-      <a class="pv-cta" data-pv="cta" href="index.html#besuch">Probefahrt anfragen</a>
+      <a class="btn btn-dark pv-cta" data-pv="cta" href="index.html#besuch">Probefahrt anfragen</a>
       <p class="pv-hint" data-hint hidden></p>
       <div class="pv-sections">
         <details><summary><span>I.</span>Ausstattung</summary><ul data-equipment></ul></details>

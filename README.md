@@ -46,3 +46,6 @@ assets/video/         hero-desktop.mp4 (BMW, quer), hero-mobile.mp4 (M4/M3, hoch
 - Platzhalter ersetzen: Öffnungszeiten `[ZEITEN]`, Angaben mit `[PRÜFEN]`
 - Restlicher Bestand (19 von 65 Autos sind drin, Stand 27.12.2026) oder Anbindung an mobile.de
 - Impressum und Datenschutz
+
+## Gestaltung
+Schriftgrößen und Abstände stehen als Variablen ganz oben in `assets/css/style.css` (`--t-…`, `--space-…`). Neue Elemente bitte nur mit diesen Stufen bauen, damit die Rangfolge auf allen Seiten gleich bleibt.

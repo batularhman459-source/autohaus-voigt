@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:ital,wght@0,400;0,500;1,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261230d">
+  <link rel="stylesheet" href="assets/css/style.css?v=20270102a">
   <script>try { if (sessionStorage.getItem('intro')) document.documentElement.classList.add('no-intro'); } catch (e) {}</script>
 </head>
 <body class="is-intro">
@@ -287,8 +287,8 @@
           <!-- Hero-Video: Querformat (PC) und Hochformat (Handy).
                assets/js/main.js lädt nur die passende Datei. -->
           <video class="hero-bg" autoplay muted loop playsinline preload="auto"
-            data-src-desktop="assets/video/hero-desktop.mp4?v=20261230d" data-poster-desktop="assets/img/hero-poster-desktop.jpg?v=20261230d"
-            data-src-mobile="assets/video/hero-mobile.mp4?v=20261230d" data-poster-mobile="assets/img/hero-poster-mobile.jpg?v=20261230d"></video>
+            data-src-desktop="assets/video/hero-desktop.mp4?v=20270102a" data-poster-desktop="assets/img/hero-poster-desktop.jpg?v=20270102a"
+            data-src-mobile="assets/video/hero-mobile.mp4?v=20270102a" data-poster-mobile="assets/img/hero-poster-mobile.jpg?v=20270102a"></video>
         </div>
         <div class="hero-noise" aria-hidden="true"></div>
         <div class="hero-shade" aria-hidden="true"></div>
@@ -303,39 +303,35 @@
     <!-- ============ FAHRZEUG-WAND (Autos und Verhalten: assets/js/showcase.js) ============ -->
     <section class="wall" id="bestand" aria-labelledby="h-bestand">
       <div class="wall-head">
-        <h2 id="h-bestand">Bestand</h2>
-        <a href="fahrzeuge.html">Alle Fahrzeuge
+        <h2 id="h-bestand" class="h2">Unser Bestand.</h2>
+        <a href="fahrzeuge.html" class="link-more">Alle Fahrzeuge
           <svg aria-hidden="true" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 2l4 4-4 4"/></svg></a>
       </div>
       <div class="wall-rows" id="wall-rows"></div>
-      <p class="wall-foot">Auswahl aus unserem Bestand, Stand 27.12.2026 · <a href="https://home.mobile.de/AUTOHAUSVOIGTGMBH" target="_blank" rel="noopener">Alle Fahrzeuge auf mobile.de</a></p>
+      <p class="fineprint">Auswahl, Stand 27.12.2026 · <a href="https://home.mobile.de/AUTOHAUSVOIGTGMBH" target="_blank" rel="noopener">Alle Fahrzeuge auf mobile.de</a></p>
     </section>
     </div>
 
     <!-- ============ STATEMENT ============ -->
     <section class="statement" id="main-start" aria-label="Unser Versprechen">
-      <p>Jedes Auto sorgfältig ausgewählt. Jedes Gespräch auf Augenhöhe.</p>
+      <p>Jedes Auto sorgfältig ausgewählt.<br>Jedes Gespräch auf Augenhöhe.</p>
     </section>
 
     <!-- ============ VERKAUFEN / FINANZIEREN ============ -->
     <section class="tiles" aria-label="Verkaufen und Finanzieren">
       <div class="tile" id="verkaufen">
-        <h2>Verkaufen.<br>Ganz einfach.</h2>
-        <p>Fahrzeugdaten schicken, faires Angebot erhalten – auch als Inzahlungnahme.</p>
-        <div class="tile-actions">
-          <a href="#besuch" class="btn btn-dark btn-sm">Bewertung starten</a>
-          <a href="#verkaufen" class="link-more">So funktioniert’s
-            <svg aria-hidden="true" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 2l4 4-4 4"/></svg></a>
+        <h2 class="h2">Verkaufen.<br>Ganz einfach.</h2>
+        <p class="lead">Fahrzeugdaten schicken, faires Angebot erhalten – auch als Inzahlungnahme.</p>
+        <div class="actions">
+          <a href="#besuch" class="btn btn-dark">Bewertung starten</a>
         </div>
         <div class="tile-img"><img src="assets/img/verkaufen.webp" alt="Blauer BMW M240i im Studio von Autohaus Voigt" width="1600" height="1200" loading="lazy" decoding="async"></div>
       </div>
       <div class="tile dark" id="finanzieren">
-        <h2>Finanzieren.<br>Ganz entspannt.</h2>
-        <p>Monatsrate statt Komplettpreis. Laufzeit und Anzahlung nach Ihrem Wunsch.</p>
-        <div class="tile-actions">
-          <a href="#besuch" class="btn btn-light btn-sm">Rate anfragen</a>
-          <a href="#finanzieren" class="link-more on-dark">Mehr erfahren
-            <svg aria-hidden="true" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 2l4 4-4 4"/></svg></a>
+        <h2 class="h2">Finanzieren.<br>Ganz entspannt.</h2>
+        <p class="lead">Monatsrate statt Komplettpreis. Laufzeit und Anzahlung nach Ihrem Wunsch.</p>
+        <div class="actions">
+          <a href="#besuch" class="btn btn-light">Rate anfragen</a>
         </div>
         <div class="tile-img"><img src="assets/img/finanzieren.webp" alt="Cockpit eines BMW 540i mit braunem Leder" width="1600" height="1200" loading="lazy" decoding="async"></div>
       </div>
@@ -343,7 +339,7 @@
 
     <!-- ============ WARUM VOIGT ============ -->
     <section class="section" id="service" aria-labelledby="h-service">
-      <div class="container-s" style="text-align: center">
+      <div class="container" style="text-align: center">
         <h2 id="h-service" class="h2">Warum Voigt.</h2>
         <div class="features">
           <div class="feature">
@@ -371,6 +367,10 @@
       <div class="visit-card">
         <h2 id="h-besuch" class="h2">Kommen Sie vorbei.</h2>
         <p class="lead">Probefahrt, Beratung oder einfach mal schauen.</p>
+        <div class="actions">
+          <a href="tel:+4921956836833" class="btn btn-dark">Jetzt anrufen</a>
+          <a href="https://wa.me/4915121212135" target="_blank" rel="noopener" class="link-more">WhatsApp schreiben ›</a>
+        </div>
         <div class="visit-img"><img src="assets/img/halle.webp" alt="Fahrzeughalle von Autohaus Voigt mit Sportwagen" width="1600" height="900" loading="lazy" decoding="async"></div>
         <div class="visit-info">
           <div>
@@ -384,8 +384,7 @@
           </div>
           <div>
             <small>Kontakt</small>
-            <a href="tel:+4921956836833">02195 6836833</a><br>
-            <a href="https://wa.me/4915121212135" target="_blank" rel="noopener" class="link-more">WhatsApp schreiben ›</a>
+            <a href="tel:+4921956836833">02195 6836833</a>
           </div>
         </div>
       </div>
@@ -433,8 +432,8 @@
     <a href="#besuch" class="primary">Probefahrt</a>
   </nav>
 
-  <script src="assets/js/cars.js?v=20261230d"></script>
-  <script src="assets/js/main.js?v=20261230d"></script>
-  <script src="assets/js/showcase.js?v=20261230d"></script>
+  <script src="assets/js/cars.js?v=20270102a"></script>
+  <script src="assets/js/main.js?v=20270102a"></script>
+  <script src="assets/js/showcase.js?v=20270102a"></script>
 </body>
 </html>
