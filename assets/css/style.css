@@ -433,8 +433,8 @@ section[id], .tile[id], .car[id], footer[id] { scroll-margin-top: 88px; }
 
 /* ---------- Footer ---------- */
 .site-footer { overflow: hidden; background: var(--dark); color: #fff; padding: 0 var(--edge); }
-/* Wald und Auto als Scherenschnitt; geht unten nahtlos in die Footer-Farbe über (#121214 steht auch in der SVG) */
-.f-scene { width: calc(100% + 2 * var(--edge)); max-width: none; height: max(240px, 20.84vw); margin: 0 calc(var(--edge) * -1) -1px; object-fit: cover; object-position: 26% 100%; background: #fff; }
+/* Autohaus als Scherenschnitt; geht unten nahtlos in die Footer-Farbe über (#121214 steht auch in der SVG) */
+.f-scene { width: calc(100% + 2 * var(--edge)); max-width: none; height: max(220px, 20.84vw); margin: 0 calc(var(--edge) * -1) -1px; object-fit: cover; object-position: 26.8% 100%; background: #fff; }
 .site-footer .f-top { max-width: 1216px; margin: 0 auto; padding: 40px 0 72px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 48px; font-size: var(--t-meta); color: rgba(255,255,255,.65); }
 .f-brand { display: flex; flex-direction: column; gap: 8px; max-width: 260px; }
 .f-brand .brand { margin-bottom: 8px; color: #fff; }
