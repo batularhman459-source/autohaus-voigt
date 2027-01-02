@@ -25,8 +25,8 @@
   /* Freigestelltes Auto für Wand und Karten */
   function carFigure(v) {
     const fig = el('span', 'car-fig'), img = el('img');
-    img.src = v.image; img.alt = ''; img.width = 1120; img.height = 600;
-    img.draggable = false; img.decoding = 'async';
+    img.src = v.image; img.alt = ''; img.width = 728; img.height = 390;
+    img.draggable = false; img.decoding = 'sync';
     fig.append(img);
     return fig;
   }
@@ -47,26 +47,27 @@
 
     const rows = ORDER.map((order) => {
       const node = el('div', 'wall-row'), track = el('div', 'wall-track');
-      const row = { node, track, count: order.length, off: 0, target: 0, v: 0, pitch: 1, raf: 0, time: 0 };
-      for (let copy = 0; copy < 2; copy++) {
-        order.forEach((idx, i) => {
-          const v = VEHICLES[idx], btn = el('button', 'wall-car');
-          btn.type = 'button';
-          btn.dataset.id = v.id; btn.dataset.pos = i;
-          if (copy) { btn.tabIndex = -1; btn.setAttribute('aria-hidden', 'true'); }
-          else btn.setAttribute('aria-label', v.name + ', ' + v.price + ', ansehen');
-          const label = el('span', 'wall-name', v.name);
-          label.append(el('span', '', v.price));
-          btn.append(carFigure(v), label);
-          track.append(btn);
-        });
-      }
+      const row = { node, track, looped: false, count: order.length, off: 0, target: 0, v: 0, pitch: 1, raf: 0, time: 0 };
+      const fillTrack = (copy) => order.forEach((idx, i) => {
+        const v = VEHICLES[idx], btn = el('button', 'wall-car');
+        btn.type = 'button';
+        btn.dataset.id = v.id; btn.dataset.pos = i;
+        if (copy) { btn.tabIndex = -1; btn.setAttribute('aria-hidden', 'true'); }
+        else btn.setAttribute('aria-label', v.name + ', ' + v.price + ', ansehen');
+        const label = el('span', 'wall-name', v.name);
+        label.append(el('span', '', v.price));
+        btn.append(carFigure(v), label);
+        track.append(btn);
+      });
+      fillTrack(false);
+      /* Endlosreihe: die zweite Kopie entsteht erst, wenn jemand die Reihe bewegt */
+      row.loop = () => { row.looped = true; fillTrack(true); };
       node.append(track); rowsEl.append(node);
       return row;
     });
     const rowOf = (node) => rows.find((r) => r.node === node.closest('.wall-row'));
 
-    const draw = (r) => { r.track.style.transform = 'translate3d(' + (-mod(r.off, r.count * r.pitch)).toFixed(2) + 'px,0,0)'; };
+    const draw = (r) => { if (r.off && !r.looped) r.loop(); r.track.style.transform = 'translate3d(' + (-mod(r.off, r.count * r.pitch)).toFixed(2) + 'px,0,0)'; };
     function measure() {
       rows.forEach((r) => {
         const pitch = r.track.firstElementChild.getBoundingClientRect().width || 1;

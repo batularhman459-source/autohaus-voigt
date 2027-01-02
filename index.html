@@ -6,10 +6,9 @@
   <title>Autohaus Voigt – Gebrauchtwagen in Radevormwald</title>
   <meta name="description" content="Geprüfte Gebrauchtwagen, faire Inzahlungnahme und persönliche Beratung – Autohaus Voigt in Radevormwald.">
   <link rel="icon" type="image/svg+xml" href="assets/img/logo-pferd.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:ital,wght@0,400;0,500;1,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20270102a">
+  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css?v=20270102b">
   <script>try { if (sessionStorage.getItem('intro')) document.documentElement.classList.add('no-intro'); } catch (e) {}</script>
 </head>
 <body class="is-intro">
@@ -220,7 +219,7 @@
   <header class="nav">
     <div class="nav-inner">
       <a href="index.html" class="brand" aria-label="Autohaus Voigt – Startseite">
-        <img src="assets/img/logo-pferd.svg" alt="">
+        <img src="assets/img/logo-pferd.svg" alt="" width="1346" height="1078" fetchpriority="high" decoding="sync">
         <span>VOIGT</span>
       </a>
       <nav class="nav-links" aria-label="Hauptnavigation">
@@ -286,11 +285,10 @@
         <div class="hero-media" aria-hidden="true">
           <!-- Hero-Video: Querformat (PC) und Hochformat (Handy).
                assets/js/main.js lädt nur die passende Datei. -->
-          <video class="hero-bg" autoplay muted loop playsinline preload="auto"
-            data-src-desktop="assets/video/hero-desktop.mp4?v=20270102a" data-poster-desktop="assets/img/hero-poster-desktop.jpg?v=20270102a"
-            data-src-mobile="assets/video/hero-mobile.mp4?v=20270102a" data-poster-mobile="assets/img/hero-poster-mobile.jpg?v=20270102a"></video>
+          <video class="hero-bg" autoplay muted loop playsinline preload="none"
+            data-src-desktop="assets/video/hero-desktop.mp4?v=20270102b" data-poster-desktop="assets/img/hero-poster-desktop.jpg?v=20270102b"
+            data-src-mobile="assets/video/hero-mobile.mp4?v=20270102b" data-poster-mobile="assets/img/hero-poster-mobile.jpg?v=20270102b"></video>
         </div>
-        <div class="hero-noise" aria-hidden="true"></div>
         <div class="hero-shade" aria-hidden="true"></div>
 
 
@@ -432,8 +430,8 @@
     <a href="#besuch" class="primary">Probefahrt</a>
   </nav>
 
-  <script src="assets/js/cars.js?v=20270102a"></script>
-  <script src="assets/js/main.js?v=20270102a"></script>
-  <script src="assets/js/showcase.js?v=20270102a"></script>
+  <script src="assets/js/cars.js?v=20270102b"></script>
+  <script src="assets/js/main.js?v=20270102b"></script>
+  <script src="assets/js/showcase.js?v=20270102b"></script>
 </body>
 </html>

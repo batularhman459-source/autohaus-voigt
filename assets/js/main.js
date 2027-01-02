@@ -40,16 +40,19 @@
 
   /* ---------- Hero-Video: Querformat (PC) oder Hochformat (Handy) ---------- */
   const heroVideo = document.querySelector('.hero-bg');
+  const playVideo = () => { const p = heroVideo.play(); if (p && p.catch) p.catch(() => {}); };
   if (heroVideo) {
     const portrait = window.matchMedia('(max-aspect-ratio: 1/1)');
     const pickVideo = () => {
       const d = heroVideo.dataset;
       heroVideo.poster = portrait.matches ? d.posterMobile : d.posterDesktop;
+      // Erst wenn Logo, Schrift und Autos da sind, lädt das große Video; bis dahin steht das Standbild
+      if (document.readyState !== 'complete') return;
       heroVideo.src = portrait.matches ? d.srcMobile : d.srcDesktop;
-      const p = heroVideo.play();
-      if (p && p.catch) p.catch(() => {});
+      if (window.scrollY <= window.innerHeight) playVideo();
     };
     pickVideo();
+    window.addEventListener('load', () => setTimeout(pickVideo));
     portrait.addEventListener('change', pickVideo);
   }
 
@@ -61,10 +64,10 @@
     const vh = window.innerHeight;
     if (nav) nav.classList.toggle('solid', window.scrollY > 40 || (menu && menu.classList.contains('open')));
     // Video pausieren, sobald die Fahrzeug-Wand es verdeckt
-    if (heroVideo) {
+    if (heroVideo && heroVideo.src) {
       const covered = window.scrollY > vh;
       if (covered && !heroVideo.paused) heroVideo.pause();
-      else if (!covered && heroVideo.paused) { const p = heroVideo.play(); if (p && p.catch) p.catch(() => {}); }
+      else if (!covered && heroVideo.paused) playVideo();
     }
     if (quickbar) quickbar.classList.toggle('show', window.scrollY > vh * 0.6);
     ticking = false;
