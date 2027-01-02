@@ -77,6 +77,18 @@
   }, { passive: true });
   onScroll();
 
+  /* ---------- Footer: Scheinwerfer geht an, sobald das Auto im Bild ist ---------- */
+  const scene = document.querySelector('.f-scene');
+  if (scene && !reduced && 'IntersectionObserver' in window) {
+    scene.classList.add('is-off');
+    new IntersectionObserver((entries, io) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      const on = () => setTimeout(() => scene.classList.remove('is-off'), 350);
+      Promise.all([...scene.querySelectorAll('img')].map((i) => i.decode())).then(on, on);
+    }, { threshold: .7 }).observe(scene);
+  }
+
   /* ---------- Fahrzeugfilter ---------- */
   const CARS = window.VOIGT_CARS || [];
   const brandKey = (b) => b.toLowerCase();
